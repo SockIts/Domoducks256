@@ -4,7 +4,6 @@
   const refreshMs = 60_000;
   const pairLink = document.getElementById('quaq-market-link');
   const pairAddress = new URL(pairLink.href).searchParams.get('pair');
-  const status = document.getElementById('quaq-market-status');
   const metricIds = ['quaq-volume', 'quaq-tvl', 'quaq-market-cap', 'quaq-holders'];
   const quoteValue = document.getElementById('quaq-price-quote');
   const satsValue = document.getElementById('quaq-price-sats');
@@ -14,7 +13,6 @@
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const sats = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
   const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-  const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
   let lastUpdated;
   let refreshing = false;
 
@@ -79,10 +77,7 @@
         holders === null ? null : integer.format(holders),
       ];
 
-      if (priceOrdi === null && !hasChange && values.every(value => value === null)) {
-        status.textContent = lastUpdated ? `Last updated ${time.format(lastUpdated)} · refresh unavailable` : 'Market data unavailable';
-        return;
-      }
+      if (priceOrdi === null && !hasChange && values.every(value => value === null)) return;
       lastUpdated = new Date();
       values.forEach((value, index) => {
         document.getElementById(metricIds[index]).textContent = value ?? '—';
@@ -94,8 +89,6 @@
       priceChange.textContent = hasChange ? percent.format(change / 100) : '';
       priceChange.classList.toggle('is-up', hasChange && change > 0);
       priceChange.classList.toggle('is-down', hasChange && change < 0);
-      const partial = (priceSats === null || values.includes(null)) ? ' · some unavailable' : '';
-      status.textContent = `Updated ${time.format(lastUpdated)}${partial}`;
     } finally {
       refreshing = false;
     }

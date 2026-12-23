@@ -1,0 +1,441 @@
+{
+  "quaq": {
+    "asOf": "2026-12-23T02:49:35+00:00",
+    "height": 981263,
+    "programBalance": "78798070.392215839993156635",
+    "rows": [
+      {
+        "address": "bc1ps0qa22q30rrp4584gz4teqkchn76wakzaq6mlhsv6sg36e0fl83sss2vxa",
+        "amount": "88741957.754216381250541913"
+      },
+      {
+        "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
+        "amount": "5500000"
+      },
+      {
+        "address": "bc1px0v9t8c96c4p5z20hzwurpc8tk3mwpvxmenspxuup8hxux7phvgs4h9wmw",
+        "amount": "3414331.891535377556250428"
+      },
+      {
+        "address": "bc1pjlrcr0qw65fwr0v0gj5e6e34gwp2tmqjl50hcclaxg0wz7kljv0sxgdt23",
+        "amount": "2120421.272289487328122982"
+      },
+      {
+        "address": "bc1py0hhwfa3uquhjmrv3mm5g34278qcrdzlxw4x94e9ldamjuxut5uq54m85e",
+        "amount": "2000000"
+      },
+      {
+        "address": "bc1p7e65qj926n8xqafdjjyyvnfr5p463pf7qzr4m3nzqfnvvcrv5vaskj7sd6",
+        "amount": "1900000"
+      },
+      {
+        "address": "bc1pk655sx4yjfsuj8zpxrqehnj2yuue3ev72u30vmt2ycaenrpu3rssn9mk2m",
+        "amount": "1822095.968827128497328786"
+      },
+      {
+        "address": "bc1phzzmvlmqjn8yp0m35nkjuj90ytqmxlka6vfsrn82ptut4t599ezqt7uvmv",
+        "amount": "1798503"
+      },
+      {
+        "address": "bc1pqp5uerm73vmh03n6k20tmw8l52lmunej9f89psae56qysdvn4m2qsvpvu5",
+        "amount": "1774448.327371031743834614"
+      },
+      {
+        "address": "bc1pcdnprftwzqqqm6u8yhrtx0lf0sa0djmz74r634r2r8vr9dvk0frs4cvfap",
+        "amount": "1700000"
+      },
+      {
+        "address": "bc1pfxut8pwkjmrclje7080k5hnnl656nc0hl02r25pcs0tvj0p3q75qctfns8",
+        "amount": "1665532"
+      },
+      {
+        "address": "bc1pp9v6fcp6sgxkqprs54v8dx0v5eddtexxymxzny8apmajqw8pghrqc0jcx6",
+        "amount": "1627669"
+      },
+      {
+        "address": "bc1pvau0nr0hfgg97hrfw54dzjqnnxm5ff6rnu0xum9f0e7p4n7jy0rqfjum79",
+        "amount": "1417771.0857"
+      },
+      {
+        "address": "bc1p6mwp4cye70zqe88k80rtkdawmgayr3qcc4605nw5a3un5hxp6ptqky79kj",
+        "amount": "1379500"
+      },
+      {
+        "address": "bc1ppjymje6hegare3u8ffut5lhqkp2cyqqs74qwh89d06ltwe2496lsyrvljp",
+        "amount": "1300000"
+      },
+      {
+        "address": "bc1pd7w4f5kwgqvz0jgd0lsgfnylnuk96a93phf2mznnj5t5sh876tzs9qy7zh",
+        "amount": "1240000.3281"
+      },
+      {
+        "address": "bc1p5w5nq5xhywzqt089sma6wldrv0py4jjvyk8luywh0rsrw5qe37kq0d76et",
+        "amount": "1240000"
+      },
+      {
+        "address": "bc1qsf5u0wky9azayu786mutkm89wshy996n33lhgu",
+        "amount": "1200000"
+      },
+      {
+        "address": "32y9Wr4YNBcJHW8yd6CdbGPGCLNJWAu1pj",
+        "amount": "1150007"
+      },
+      {
+        "address": "bc1prhu5nzj5xx7s4kd283a0g6va5g8d6tzn26g8jwny9le46g29n8hsdj6acr",
+        "amount": "1069453.044744279880566015"
+      }
+    ]
+  },
+  "domoducks": {
+    "asOf": "2026-12-23T02:47:31.858364+00:00",
+    "indexedItems": 256,
+    "unassigned": 0,
+    "holders": 132,
+    "rows": [
+      {
+        "address": "bc1plkwcnmds0hrkp0w7r7v72t0ve3xd4lfd834ae5ttep2edklrr9hq8msdfg",
+        "amount": 22
+      },
+      {
+        "address": "bc1psemwltnd4j7tryhwpm4fsyqual4dr9te8zvmv3zl7yvzx2x8rwnq3j2lx4",
+        "amount": 14
+      },
+      {
+        "address": "bc1pwkjs8rs7spt7ntflf90rl73r5kqdf3wnfndcjz9e86zak4d44sgs49yda8",
+        "amount": 8
+      },
+      {
+        "address": "bc1phzzmvlmqjn8yp0m35nkjuj90ytqmxlka6vfsrn82ptut4t599ezqt7uvmv",
+        "amount": 7
+      },
+      {
+        "address": "bc1pt2n9d0ldwf8wdc9t2guh2g8phzndzdcxnmfwukwaarkpya86phesq4w6dm",
+        "amount": 7
+      },
+      {
+        "address": "bc1pkkyewd04z3y4yqm66rr855dr7hr2zve2mas45l53pvrjx7xhlerqs0nnpp",
+        "amount": 6
+      },
+      {
+        "address": "bc1pqfyd5p4tgxvs3kku98w8wzgn03xsk85g90w7dp484zq24lwq4xcqusw6t5",
+        "amount": 5
+      },
+      {
+        "address": "bc1ps32gxmd365ek0pdxpcdex2cmvmd8c7lauv6kw28jq2x5xluchmrshp2hyr",
+        "amount": 5
+      },
+      {
+        "address": "bc1p56wnty3qa2j9upf57ufww02gshtjqmz9cyzgdn280rg0hn777fts3pdv2u",
+        "amount": 4
+      },
+      {
+        "address": "bc1pdkrwreak7j7xuauahmtpdn5m2m6xxch4wha8u27zf4lrqjfwn5zqgkcywh",
+        "amount": 4
+      },
+      {
+        "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
+        "amount": 4
+      },
+      {
+        "address": "bc1pnhqfc29nq2wumlgv5g4t852q0qk4g5pnf530e7tqt4da450gdl2sntwsze",
+        "amount": 4
+      },
+      {
+        "address": "bc1pqwlnxhl4z3u3nmz8st0dpc0pn5gh8ggrmjhhdwey4tk2etha3aqqjr3g95",
+        "amount": 4
+      },
+      {
+        "address": "bc1puk85u3f4hw5a8kjz8jj33erg8z7u4l5vuk7sax8v89h6tvflqwmsvrv450",
+        "amount": 4
+      },
+      {
+        "address": "bc1pvjxgmy4qlc58d4g240rtt6xwcmsefxt44f6s3ak2u9lanph8nawqgh64xg",
+        "amount": 4
+      },
+      {
+        "address": "bc1qc9zr7n5cu9g00f9efh572allq98pmqqwr24gz2",
+        "amount": 4
+      },
+      {
+        "address": "bc1psplul9l82xz7dxq72upf2umv8dq8l04j72z6juhxjwn7kny6znjqx8t5pc",
+        "amount": 3
+      },
+      {
+        "address": "bc1pvcs9yegtvw6td5j36hpamsavlyfa3sa3v8n0leje5es50fjgk39sfm2fwh",
+        "amount": 3
+      },
+      {
+        "address": "bc1pwcpxamn0e8r2zvyutndpwlr02r9fzsqe0ff6a4er98fzl950y34qgukdnx",
+        "amount": 3
+      },
+      {
+        "address": "bc1p393r4ryhtpdf6welnshwu4azlv8z8d53alkzw34ct88ct5ax5rcs5t5un6",
+        "amount": 2
+      }
+    ]
+  },
+  "domoduckGen2": {
+    "asOf": "2026-12-23T02:47:31.858482+00:00",
+    "indexedItems": 44,
+    "unassigned": 0,
+    "holders": 25,
+    "rows": [
+      {
+        "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
+        "amount": 4
+      },
+      {
+        "address": "bc1pkkyewd04z3y4yqm66rr855dr7hr2zve2mas45l53pvrjx7xhlerqs0nnpp",
+        "amount": 3
+      },
+      {
+        "address": "bc1pdkrwreak7j7xuauahmtpdn5m2m6xxch4wha8u27zf4lrqjfwn5zqgkcywh",
+        "amount": 2
+      },
+      {
+        "address": "bc1ph2znruhmu4v252vn26aqvdfp3cn6yt7fhjkl2zwq9kwwpyvwjvqqx87jdr",
+        "amount": 2
+      },
+      {
+        "address": "bc1phzzmvlmqjn8yp0m35nkjuj90ytqmxlka6vfsrn82ptut4t599ezqt7uvmv",
+        "amount": 2
+      },
+      {
+        "address": "bc1plkwcnmds0hrkp0w7r7v72t0ve3xd4lfd834ae5ttep2edklrr9hq8msdfg",
+        "amount": 2
+      },
+      {
+        "address": "bc1pnxsjz5hp78ed8u9g4xqn0r955ndtwue5yenaj9hup04n2l5lgp0qxmd3yj",
+        "amount": 2
+      },
+      {
+        "address": "bc1pr0hz6qhyx6wmwe06jpad2wtpwq9957cp72j95wtga3znq9rcfw7sxxnp2h",
+        "amount": 2
+      },
+      {
+        "address": "bc1psemwltnd4j7tryhwpm4fsyqual4dr9te8zvmv3zl7yvzx2x8rwnq3j2lx4",
+        "amount": 2
+      },
+      {
+        "address": "bc1psplul9l82xz7dxq72upf2umv8dq8l04j72z6juhxjwn7kny6znjqx8t5pc",
+        "amount": 2
+      },
+      {
+        "address": "bc1pt2n9d0ldwf8wdc9t2guh2g8phzndzdcxnmfwukwaarkpya86phesq4w6dm",
+        "amount": 2
+      },
+      {
+        "address": "bc1ptnk8p6fvd9m5eg35nanzhztd4pmqnzv69x43r46t82yypgelxj8qmdezfz",
+        "amount": 2
+      },
+      {
+        "address": "bc1pvcs9yegtvw6td5j36hpamsavlyfa3sa3v8n0leje5es50fjgk39sfm2fwh",
+        "amount": 2
+      },
+      {
+        "address": "bc1pwkjs8rs7spt7ntflf90rl73r5kqdf3wnfndcjz9e86zak4d44sgs49yda8",
+        "amount": 2
+      },
+      {
+        "address": "bc1q73epnz7qwq644v6vpk47u46dpwke7l24fexu70",
+        "amount": 2
+      },
+      {
+        "address": "bc1qc9zr7n5cu9g00f9efh572allq98pmqqwr24gz2",
+        "amount": 2
+      },
+      {
+        "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "amount": 1
+      },
+      {
+        "address": "3HUKQA2ABo27raLHQ6uy49x9G8BnV66GdE",
+        "amount": 1
+      },
+      {
+        "address": "bc1p56wnty3qa2j9upf57ufww02gshtjqmz9cyzgdn280rg0hn777fts3pdv2u",
+        "amount": 1
+      },
+      {
+        "address": "bc1p5fzhqcevn2kfmdf4e878r3h7xtjlnsacdmjjpwltgjhepftsm59qvl0gtw",
+        "amount": 1
+      }
+    ]
+  },
+  "serial": {
+    "asOf": "2026-12-23T02:47:31.858982+00:00",
+    "indexedItems": 2560,
+    "unassigned": 0,
+    "holders": 834,
+    "rows": [
+      {
+        "address": "bc1pdkrwreak7j7xuauahmtpdn5m2m6xxch4wha8u27zf4lrqjfwn5zqgkcywh",
+        "amount": 70
+      },
+      {
+        "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
+        "amount": 65
+      },
+      {
+        "address": "bc1pwkjs8rs7spt7ntflf90rl73r5kqdf3wnfndcjz9e86zak4d44sgs49yda8",
+        "amount": 47
+      },
+      {
+        "address": "bc1pp9kxluhr6lx2vdrmnp0f5fxqkkcsr5ypygy8jn2d6lmf0y0cy2csq47fnv",
+        "amount": 40
+      },
+      {
+        "address": "bc1p56wnty3qa2j9upf57ufww02gshtjqmz9cyzgdn280rg0hn777fts3pdv2u",
+        "amount": 30
+      },
+      {
+        "address": "bc1pt2n9d0ldwf8wdc9t2guh2g8phzndzdcxnmfwukwaarkpya86phesq4w6dm",
+        "amount": 25
+      },
+      {
+        "address": "bc1peejxwprg50xj967lqrxdmtkuncvjum00pce0ax5ptlhgzvlumlvsum2suv",
+        "amount": 23
+      },
+      {
+        "address": "bc1phu3y22gxw947vdtuyywtmtug4u6j2e0gekm9wf2rknllavzmhums4rju8j",
+        "amount": 22
+      },
+      {
+        "address": "bc1pcs20feh5kxap56kuxqq04zfatcfusavgk08uk4t8gavhl3drc9wsa9jzvw",
+        "amount": 21
+      },
+      {
+        "address": "bc1p8c3k5unu0rpdcv6ffwcqdmmhyyekr95euyhwe5lh0ar73qhr8hcsg7chmv",
+        "amount": 20
+      },
+      {
+        "address": "bc1p8ykzfvwf5c82dmyx3mdl3rpwjkd0wjx588ymalm6eq6uv64rlqfsew099d",
+        "amount": 20
+      },
+      {
+        "address": "bc1plkwcnmds0hrkp0w7r7v72t0ve3xd4lfd834ae5ttep2edklrr9hq8msdfg",
+        "amount": 20
+      },
+      {
+        "address": "bc1prt6clnxkprchgc0ghnwwn05una4qmcjqaayzp8d2lrg4m2xjrkyqdjs50v",
+        "amount": 20
+      },
+      {
+        "address": "bc1pugjrc9jnkememysgl2r8jkm0gu0vy2269h59mustkdkjzrfe72tq4q0e2p",
+        "amount": 20
+      },
+      {
+        "address": "bc1pwa2x5d5f73heh8a802rcnjr8k23jv0qa2yuyhm2h99wnepz86r9s99ygde",
+        "amount": 20
+      },
+      {
+        "address": "bc1pzlg5c3wfzwrvespgg2ghvgnndm0akr40mtgvgr876tlytxxnckqs6wm6mt",
+        "amount": 20
+      },
+      {
+        "address": "bc1pntgdyj0at0fjdhv4vfcw6sum6w2fxyh6gwtzlldy4tvsrqsh5lds8luyax",
+        "amount": 19
+      },
+      {
+        "address": "bc1pujda2qemhwsfn5h7gmp8awf3m8ek8w466y6vqsdsh23dk3mqcelqxdh20h",
+        "amount": 19
+      },
+      {
+        "address": "bc1pk83fl602z6vl36pe4e4a26j5uy6e84k9s7s7pgnleyt73fc8jj9s7yv9zl",
+        "amount": 18
+      },
+      {
+        "address": "bc1pqfyd5p4tgxvs3kku98w8wzgn03xsk85g90w7dp484zq24lwq4xcqusw6t5",
+        "amount": 18
+      }
+    ]
+  },
+  "indelibly": {
+    "asOf": "2026-12-23T02:49:11.561799+00:00",
+    "indexedItems": 547,
+    "unassigned": 0,
+    "holders": 179,
+    "rows": [
+      {
+        "address": "bc1pnkp8s0j2c79rruqgk2tejq7hevvx3ts694hwu9vzcresnh6v25cqfh29kp",
+        "amount": 37
+      },
+      {
+        "address": "bc1pdtqxs8pypv3rtd0mhhnxxe24e4lzxdgpfdr945sqs4c20gv743es5mz9j0",
+        "amount": 36
+      },
+      {
+        "address": "bc1pn39t48gapkvc3k426420mwxyw4qthmkvz08dn63ph72rt0lp92wq8v8002",
+        "amount": 15
+      },
+      {
+        "address": "bc1ptv0kt0xjru8lr8td764f8wdk0pxe9paf7u7euhchrja3mvqzk9pqnkk7z7",
+        "amount": 15
+      },
+      {
+        "address": "bc1q67fnxjqjwpulcttqdjmxvsxaxrl0dsxmrw7amc",
+        "amount": 12
+      },
+      {
+        "address": "bc1p6ejxyk24ud35uzqv7ut7u3flemkvz85mx27j83rc3paxljsenquqm7sv7a",
+        "amount": 11
+      },
+      {
+        "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
+        "amount": 10
+      },
+      {
+        "address": "bc1pnxsjz5hp78ed8u9g4xqn0r955ndtwue5yenaj9hup04n2l5lgp0qxmd3yj",
+        "amount": 8
+      },
+      {
+        "address": "bc1pw8zqc94v0nhnysst9uy967w7q86hjqjsyqw87hplyplfehfmg5asetdwkl",
+        "amount": 8
+      },
+      {
+        "address": "bc1p5g305tazjl0y6j5amugej3ycqk3xlahd9j2vk6x5t6f88qqugnfqg9na3j",
+        "amount": 6
+      },
+      {
+        "address": "bc1pl27kyrph9e242v94aqq0j9ssetfn7hnqvw53v3prt66h5uqglyqq2ef9j0",
+        "amount": 6
+      },
+      {
+        "address": "bc1pvcs9yegtvw6td5j36hpamsavlyfa3sa3v8n0leje5es50fjgk39sfm2fwh",
+        "amount": 6
+      },
+      {
+        "address": "bc1qdakgseru3cek2w588cfk23tgwwza2s8kc2lcmp",
+        "amount": 6
+      },
+      {
+        "address": "bc1qpc245ay7ylc9edr3s49rncaazdu2nvjgze9ewk",
+        "amount": 6
+      },
+      {
+        "address": "bc1p0fnd0eugl7m3572cmrnxlhzvvln48tqwyqwy8lxjer3dg5c9y5zqxznkrg",
+        "amount": 4
+      },
+      {
+        "address": "bc1p7x25hvmx07agfp865kkpw5tchsrs694c3r0nu6c4sf07j8xt5dnstyeakr",
+        "amount": 4
+      },
+      {
+        "address": "bc1p8x4xy6zphd4hd8awd84utrttc0qr9udrwmr096tq55fg9kdrhqqscdulwu",
+        "amount": 4
+      },
+      {
+        "address": "bc1peaak5gry47etth9eykdh6e895kvpn49v3hqdyu72h3je7gtkqx4q4w8y0k",
+        "amount": 4
+      },
+      {
+        "address": "bc1pf7yv3veyvz2223nd0vw0hj7sxlgvmksm0tf9nghfeg788taz4juqdnnq7t",
+        "amount": 4
+      },
+      {
+        "address": "bc1ph52lmup8felg0tphfrwy7gq7j3uym76t2q2zcne7dwj7g5dpnzcq96y65u",
+        "amount": 4
+      }
+    ]
+  }
+}

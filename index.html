@@ -4,17 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob:;
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://static.cloudflareinsights.com;
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    object-src 'none';
+    worker-src 'none';
+    base-uri 'none';
+    form-action 'none';
     img-src 'self' data: blob: https://cdn.bisdex.io https://renders.satflow.com https://placehold.co https://ordinals.com https://fractal-static.unisat.io https://fractal.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
     media-src 'self' data: blob: https://testnet.acme.pics https://arweave.net;
     frame-src 'self' https://ordinals.com https://fractal-static.unisat.io https://fractal.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
-    connect-src 'self' https://api.bisdex.io wss://memflow.satflow.com https://ord.net https://ordinals.com https://open-api-fractal.unisat.io https://fractal-static.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
+    connect-src 'self' https://api.bisdex.io wss://memflow.satflow.com https://ord.net https://ordinals.com https://open-api-fractal.unisat.io https://open-api.unisat.io https://fractal-static.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
   ">
   <title>Domoducks Family Tree</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="quaq-market.js" defer></script>
+  <link rel="stylesheet" href="domoducks-guide.css">
+  <script src="quaq-market.js?v=clean-header" defer></script>
   <script src="satflow-sales.js" defer></script>
+  <script src="holders.js?v=collection-tools" defer></script>
+  <script src="wallet-collections.js" defer></script>
+  <script src="project-guide.js" defer></script>
 </head>
 <body>
   <main class="app-shell">
@@ -58,10 +66,20 @@
           </div>
           <div>
             <dt id="quaq-supply-label">Supply</dt>
-            <dd><a id="quaq-supply" aria-labelledby="quaq-supply-label quaq-supply" title="256,000,000 QUAQ" href="https://bisdex.io/trade?pair=0xa2e99e01421c7ef7fc605d7fac72a635b38a1dc2" target="_blank" rel="noopener noreferrer">256M</a></dd>
+            <dd><a id="quaq-supply" data-supply="256000000" aria-labelledby="quaq-supply-label quaq-supply" title="256,000,000 QUAQ" href="https://bisdex.io/trade?pair=0xa2e99e01421c7ef7fc605d7fac72a635b38a1dc2" target="_blank" rel="noopener noreferrer">256M</a></dd>
           </div>
         </dl>
-        <span class="quaq-market-status" id="quaq-market-status" role="status">Loading market data…</span>
+        <div class="wallet-toolbar">
+          <button class="secondary" id="projects-trigger" type="button" aria-haspopup="dialog" aria-controls="projects-dialog">Domoduck Projects</button>
+          <button class="secondary" id="holder-trigger" type="button" aria-haspopup="dialog" aria-controls="holder-dialog">Ranking</button>
+          <div class="wallet-controls">
+            <button class="secondary" id="wallet-collection" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">My collection</button>
+            <button class="primary wallet-trigger" id="wallet-trigger" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">
+              <span id="wallet-trigger-label">Connect UniSat</span>
+              <span id="wallet-trigger-disconnect" class="wallet-trigger-disconnect" aria-hidden="true" hidden>Disconnect wallet</span>
+            </button>
+          </div>
+        </div>
       </section>
     <form class="search-bar" id="search-form">
       <div class="network-field"><label for="network-toggle">Network</label><select id="network-toggle"><option value="ordinals">Ordinals</option><option value="fractals">Fractals</option></select></div>
@@ -128,776 +146,227 @@
       <aside id="details-panel" class="details-panel" aria-label="Inscription details"><div class="details-empty"><h2>Inscription details</h2><p>Select a node to see its details and children.</p></div></aside>
     </div>
   </main>
+  <dialog class="left-drawer projects-dialog" id="projects-dialog" aria-labelledby="projects-title" closedby="any">
+    <div class="projects-heading">
+      <h2 id="projects-title">Domoduck Projects</h2>
+      <form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="projects-article">
+      <section class="project-topic project-overview" aria-labelledby="project-overview-title">
+        <h3 id="project-overview-title">DomoDucks</h3>
+        <p>The family begins with Bitcoin inscription <strong>#256</strong>, the first duck inscribed on Bitcoin. Its descendants include the original 256 DomoDucks, the 2,560-piece Serial Edition, and the community-bred Gen2 ducks. Indelibly extends the project to Fractal Bitcoin with stamps, printed books, and recursive animations.</p>
+        <dl class="project-facts">
+          <div><dt>Original collection</dt><dd>256 ducks</dd></div>
+          <div><dt>Art palette</dt><dd>256 colors</dd></div>
+          <div><dt>Canvas</dt><dd>2,560 pixels</dd></div>
+        </dl>
+        <p>Generative code produced the original artwork, and every duck in the collection was inscribed on a Block 9 satoshi. The project’s name honors Domo, who created ORDI and the BRC-20 standard and helped start the Goosinals movement. Domo gave permission to use his name and has no formal role in the project.</p>
+      </section>
+
+      <section class="project-topic" aria-labelledby="project-provenance-title">
+        <h3 id="project-provenance-title">Parent-child inscriptions</h3>
+        <p>Ordinals can record a parent inscription when a child is created. Collectors can follow those relationships in the family tree to verify whether a duck belongs to the collection. With more than one parent, the same child can appear under each parent in the tree.</p>
+        <ol class="project-sequence">
+          <li><strong>Inscription #256</strong><span>The original duck at the root of the family.</span></li>
+          <li><strong>DomoDucks logo</strong><span>The direct child of #256 and the parent of the 256-piece collection.</span></li>
+          <li><strong>256 original ducks</strong><span>The descendants recorded under the logo inscription.</span></li>
+        </ol>
+        <p>The logo was sent to Satoshi’s address after the original 256 ducks were inscribed. Its inscription is required to add children to that branch, so the transfer fixed the size of the original collection. The logo combines the early duck with elements of Domo’s avatar, including the black cap and VR headset.</p>
+        <figure class="project-figure">
+          <img loading="lazy" src="assets/project-guide/logo-lineage.png" alt="Diagram showing how inscription #256 and Domo’s avatar were combined to create the DomoDucks logo" width="3062" height="1138">
+          <figcaption>How the DomoDucks logo was put together. Image from the project GitBook.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-topic" aria-labelledby="project-serial-title">
+        <h3 id="project-serial-title">Serial Edition</h3>
+        <p>The Serial Edition created a larger entry point into the DomoDucks family. Nine parent inscriptions, each on a Block 9 sat, link 2,560 children back to #256. One of those nine parents, inscription #59818459, was sent to Satoshi’s address. All nine are required to add a child, which fixes the edition size.</p>
+        <p>Nine works from Andy Warhol’s Marilyn Monroe screenprint portfolio inspired the logo’s grid and colors. The edition carries the idea of serial repetition through all 2,560 ducks by varying color combinations within the same visual structure. The GitBook also records the unannounced launch and subsequent sellout.</p>
+        <figure class="project-figure project-figure-tall">
+          <img loading="lazy" src="assets/project-guide/serial-lineage.png" alt="Illustration of the nine parents and the children in the Serial Edition" width="2343" height="3098">
+          <figcaption>The nine-parent structure of the Serial Edition. Image from the project GitBook.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-topic" aria-labelledby="project-indelibly-title">
+        <h3 id="project-indelibly-title">Indelibly</h3>
+        <p>Indelibly started with 256 Early Stamps commemorating the start of Fractal Bitcoin’s inscription indexing. Each Early Stamp has 256 colors and 256,000 pixels. The first stamp is inscription #5050. Another 256 Child Stamps were inscribed under it and airdropped to Early Stamp holders, creating two equally sized groups.</p>
+        <div class="project-art-pair">
+          <figure class="project-figure">
+            <img loading="lazy" src="assets/fractal/assets/a8c39053a557f72619115be77dfeb7bd8506c4d23dee7ddb86d5bc2aea421eeei0.png" alt="The first Indelibly Early Stamp" width="500" height="500">
+            <figcaption>Early Stamp · Fractal inscription #5050</figcaption>
+          </figure>
+          <figure class="project-figure">
+            <img loading="lazy" src="assets/fractal/assets/e325d8825591d1175a0c3f8804be2977e5a4cb4338fe0f5fd20e7faa9e709d90i0.png" alt="Indelibly Child Stamp artwork" width="500" height="500">
+            <figcaption>Child Stamp · Fractal inscription #1908388960</figcaption>
+          </figure>
+        </div>
+        <h4>Physical books and verification</h4>
+        <p>Andy Warhol’s rubber-stamp prints in the 1967 art book <em>Stamped Indelibly</em> inspired the visual style. The DomoDucks project published 256 physical books, each with 22 signed prints showcasing the Child Stamps. Holders who claim a book with an Early Stamp receive a verification inscription on the same satoshi. The project marks these reinscriptions with ♻️.</p>
+        <h4>Glitch Stamps</h4>
+        <p>Holders can combine at least five Child Stamps into a Glitch Stamp. The result references artwork from its selected parents and uses their images as frames. The original HTML changes frames at randomized intervals of 70–130 milliseconds. Each contributing Child Stamp is recorded as a parent.</p>
+      </section>
+
+      <section class="project-topic" aria-labelledby="project-gen2-title">
+        <h3 id="project-gen2-title">Gen2 and on-chain breeding</h3>
+        <p>For Gen2, holders paired male and female ducks of different breeds and created an offspring inscription with both ducks as parents. Community members inscribed the offspring, and the first 42 became part of the official collection. The two parent links let collectors trace every Gen2 duck back to the original generation and inscription #256.</p>
+        <p>The five original species are Mallard, Mandarin, Harlequin, Smew, and Wood Duck. The project documents 40 possible hybrids across these species.</p>
+        <figure class="project-figure project-figure-tall">
+          <img loading="lazy" src="assets/project-guide/gen2-hybrids.png" alt="Illustrated guide to the different Gen2 duck hybrids" width="1700" height="1820">
+          <figcaption>Gen2 hybrid guide from the project GitBook.</figcaption>
+        </figure>
+      </section>
+
+      <section class="project-topic" aria-labelledby="project-quaq-title">
+        <h3 id="project-quaq-title">$QUAQ</h3>
+        <div class="project-token">
+          <img loading="lazy" src="assets/project-guide/quaq-logo.png" alt="Official $QUAQ logo" width="1117" height="1117">
+          <dl class="project-facts">
+            <div><dt>Ticker</dt><dd>QUAQ</dd></div>
+            <div><dt>Standard</dt><dd>Bitcoin BRC-20</dd></div>
+            <div><dt>Published supply</dt><dd>256 million</dd></div>
+          </dl>
+        </div>
+        <p>The GitBook introduces QUAQ as the DomoDucks community’s meme token, drawing a parallel to HONK in the Goosinals community. It describes the token as speculative and provides branding files and exchange references. My collection displays the balance for the public address on Bitcoin.</p>
+      </section>
+
+      <section class="project-topic project-resources" aria-labelledby="project-links-title">
+        <h3 id="project-links-title">Documentation and links</h3>
+        <div class="project-link-groups">
+          <div>
+            <h4>Project GitBook</h4>
+            <ul class="projects-links">
+              <li><a href="https://domoducks.gitbook.io/domoducks" target="_blank" rel="noopener noreferrer">DomoDucks introduction</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/parent-child-inscriptions" target="_blank" rel="noopener noreferrer">Parent-child inscriptions</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/domoducks-serial-edition" target="_blank" rel="noopener noreferrer">Serial Edition</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/domoducks-indelibly" target="_blank" rel="noopener noreferrer">Indelibly</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/breeding-domoducks" target="_blank" rel="noopener noreferrer">Gen2 breeding</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/usdquaq-brc-20" target="_blank" rel="noopener noreferrer">$QUAQ documentation</a></li>
+              <li><a href="https://domoducks.gitbook.io/domoducks/links" target="_blank" rel="noopener noreferrer">Official link directory</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Inscriptions and background</h4>
+            <ul class="projects-links">
+              <li><a href="https://ordinals.com/inscription/256" target="_blank" rel="noopener noreferrer">Bitcoin inscription #256</a></li>
+              <li><a href="https://ordinals.com/inscription/84defb5e7db11f047b4bc58685b65654980be4a55e254a510048a71e0e43e532i0" target="_blank" rel="noopener noreferrer">DomoDucks logo inscription</a></li>
+              <li><a href="https://ordinals.com/inscription/59818459" target="_blank" rel="noopener noreferrer">Serial Edition Parent #1</a></li>
+              <li><a href="https://ordinals.fractalbitcoin.io/inscription/5050" target="_blank" rel="noopener noreferrer">Fractal inscription #5050</a></li>
+              <li><a href="https://www.moma.org/collection/works/illustratedbooks/11231" target="_blank" rel="noopener noreferrer">MoMA’s <em>Stamped Indelibly</em></a></li>
+              <li><a href="https://fractalbitcoin.io/updates/domoducks-pioneering-on-chain-art-provenance-and-multi-parent-breeding-on-bitcoin-and-fractal" target="_blank" rel="noopener noreferrer">Fractal Bitcoin project article</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Community and collections</h4>
+            <ul class="projects-links">
+              <li><a href="https://x.com/DomoDucks" target="_blank" rel="noopener noreferrer">DomoDucks on X</a></li>
+              <li><a href="https://discord.gg/H9nG9ybKUt" target="_blank" rel="noopener noreferrer">DomoDucks Discord</a></li>
+              <li><a href="https://unisat.io/market/collection?collectionId=domoducks" target="_blank" rel="noopener noreferrer">256 Ducks on UniSat</a></li>
+              <li><a href="https://unisat.io/market/collection?collectionId=domoducks-serial-edition" target="_blank" rel="noopener noreferrer">Serial Edition on UniSat</a></li>
+              <li><a href="https://fractal.unisat.io/market/collection?collectionId=domoducks-indelibly" target="_blank" rel="noopener noreferrer">Indelibly on UniSat</a></li>
+              <li><a href="https://inswap.cc/swap?t0=sORDI___000&amp;t1=sQUAQ___000" target="_blank" rel="noopener noreferrer">$QUAQ on InSwap</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog class="left-drawer holder-dialog" id="holder-dialog" aria-labelledby="holder-title" closedby="any">
+    <div class="holder-heading">
+      <h2 id="holder-title">Top 20 holders</h2>
+      <form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="wallet-tabs holder-tabs" id="holder-tabs" role="tablist" aria-label="Holder rankings">
+      <button type="button" id="holder-tab-quaq" role="tab" aria-selected="true" aria-controls="holder-panel" data-holders="quaq">$QUAQ</button>
+      <button type="button" id="holder-tab-domoducks" role="tab" aria-selected="false" aria-controls="holder-panel" data-holders="domoducks" tabindex="-1">256 Ducks</button>
+      <button type="button" id="holder-tab-serial" role="tab" aria-selected="false" aria-controls="holder-panel" data-holders="serial" tabindex="-1">Serial Ducks</button>
+      <button type="button" id="holder-tab-gen2" role="tab" aria-selected="false" aria-controls="holder-panel" data-holders="domoduckGen2" tabindex="-1">Gen2 Ducks</button>
+      <button type="button" id="holder-tab-indelibly" role="tab" aria-selected="false" aria-controls="holder-panel" data-holders="indelibly" tabindex="-1">Fractal Indelibly</button>
+    </div>
+    <section id="holder-panel" role="tabpanel" aria-labelledby="holder-tab-quaq" tabindex="0">
+      <p class="holder-status" id="holder-status" role="status"></p>
+      <figure class="holder-distribution" id="holder-distribution" hidden>
+        <figcaption id="holder-distribution-title"></figcaption>
+        <div class="holder-distribution-body">
+          <div class="holder-donut" id="holder-donut" aria-hidden="true"></div>
+          <ul class="holder-legend" id="holder-legend" aria-label="Share of supply"></ul>
+        </div>
+      </figure>
+      <div class="holder-table-wrap" id="holder-table-wrap" hidden>
+        <table class="holder-table">
+          <colgroup><col class="holder-rank-col"><col><col class="holder-amount-col"></colgroup>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Address</th><th scope="col" id="holder-unit">Balance</th></tr></thead>
+          <tbody id="holder-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </dialog>
+  <dialog class="left-drawer" id="wallet-dialog" aria-labelledby="wallet-title" closedby="any">
+    <div class="wallet-heading">
+      <h2 id="wallet-title">My collection</h2>
+      <form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form>
+    </div>
+    <form class="wallet-lookup" id="wallet-lookup" aria-describedby="wallet-lookup-note">
+      <label for="wallet-lookup-input">Public wallet address</label>
+      <div class="wallet-lookup-field">
+        <input id="wallet-lookup-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="90" placeholder="bc1…" required>
+        <button class="secondary" id="wallet-lookup-submit" type="submit">Look up</button>
+      </div>
+      <small id="wallet-lookup-note">UniSat checks this public address on Bitcoin and Fractal.</small>
+    </form>
+    <div class="wallet-account" id="wallet-account" hidden>
+      <div class="wallet-account-info">
+        <span id="wallet-network">UniSat address</span>
+        <code id="wallet-address"></code>
+        <p id="wallet-balance-status" role="status"></p>
+      </div>
+      <div class="wallet-actions">
+        <button class="secondary" id="wallet-refresh" type="button">Refresh</button>
+        <button class="secondary" id="wallet-disconnect" type="button">Disconnect</button>
+        <button class="secondary" id="wallet-clear-lookup" type="button" hidden>Clear lookup</button>
+      </div>
+    </div>
+    <div class="wallet-tabs" id="wallet-tabs" role="tablist" aria-label="Collections">
+      <button type="button" id="wallet-tab-domoducks" role="tab" aria-selected="true" aria-controls="wallet-panel" data-collection="domoducks">256 Ducks</button>
+      <button type="button" id="wallet-tab-serial" role="tab" aria-selected="false" aria-controls="wallet-panel" data-collection="serial" tabindex="-1">Serial Ducks</button>
+      <button type="button" id="wallet-tab-domoduckGen2" role="tab" aria-selected="false" aria-controls="wallet-panel" data-collection="domoduckGen2" tabindex="-1">Gen2 Ducks</button>
+      <button type="button" id="wallet-tab-indelibly" role="tab" aria-selected="false" aria-controls="wallet-panel" data-collection="indelibly" tabindex="-1">Fractal Indelibly</button>
+    </div>
+    <section id="wallet-panel" class="wallet-market" role="tabpanel" aria-labelledby="wallet-tab-domoducks" tabindex="0">
+      <details class="wallet-traits" id="wallet-traits" open>
+        <summary>Trait filters <span id="wallet-trait-count"></span></summary>
+        <div id="wallet-trait-groups"></div>
+        <button class="secondary" type="button" id="wallet-clear-traits" hidden>Clear filters</button>
+      </details>
+      <div class="wallet-results">
+        <div class="wallet-results-tools">
+          <div class="wallet-filters" id="wallet-filters" role="group" aria-label="Collection view">
+            <button type="button" class="secondary" data-wallet-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="secondary" data-wallet-filter="owned" aria-pressed="false">Owned</button>
+            <button type="button" class="secondary" data-wallet-filter="missing" aria-pressed="false">Missing</button>
+          </div>
+          <input id="wallet-search" type="search" aria-label="Search inscriptions" placeholder="Search name or inscription #">
+        </div>
+        <p class="wallet-status" id="wallet-status" role="status">Connect UniSat to see your holdings.</p>
+        <div class="wallet-actions">
+          <a class="secondary" id="wallet-install" href="https://unisat.io/download" target="_blank" rel="noopener noreferrer" hidden>Get UniSat</a>
+          <button class="primary" id="wallet-connect" type="button">Connect UniSat</button>
+        </div>
+        <ul class="wallet-grid" id="wallet-grid" aria-label="Owned inscriptions"></ul>
+        <nav class="pagination wallet-pagination" id="wallet-pagination" aria-label="Collection pages" hidden>
+          <button type="button" id="wallet-prev">Previous</button>
+          <span id="wallet-page" aria-live="polite"></span>
+          <button type="button" id="wallet-next">Next</button>
+        </nav>
+      </div>
+    </section>
+  </dialog>
   <audio id="duckSound" src="data:audio/mpeg;base64,/+NIxAAAAAAAAAAAAFhpbmcAAAAPAAAABwAABwgAMDAwMDAwMDAwMDAwMDBhYWFhYWFhYWFhYWFhYYaGhoaGhoaGhoaGhoaGnp6enp6enp6enp6enp6ew8PDw8PDw8PDw8PDw8Pz8/Pz8/Pz8/Pz8/Pz8///////////////////AAAAPExBTUUzLjEwMAQoAAAAAAAAAAAVCCQCkSEAAcwAAAcINpgWQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+NIxAARsMKF/0gAAOyAGJJwAP5d/+EREStP0RE4QUFKcXF7c94IDgGhhYCgLA8Gg+/WD/8Hz4Jg/+GKwfPzmCGXfD/++IAQ//E5/9Z///Ln/qBBanE1BHDzhiDa3W8//bH2pNIe28JuZjdd/0lIq19o8qh8GJBgbKU+I1DNA5awTxJcBwN8x5DEJaEsI3dil2+xOXLwRXU3bdXoEFR5ZCbciFLL33o3Ig535Anu3Nsbny6Lwpla54BVzSN1gDky5IsO5+7D/2rFPNuvIIg6dCpmimyeV+/l5kMv7VgJpThQxEoguyTUtaUS69T815b9NfDPnY5OQxJ/uNljVDLNxmRM8chV+e1rx6cn5RFJZjL6f4xcpGsRuRwxlIZfM5T9/+NIxMxDq8LS+ZnJAHrSZ9HAeS9CK1FP26TLD9xDdyHMHfuXqleMT+sKarb5rs5LM3YiV53K+78iqT+EpnOyaTTm4nAEVr16+ckl8nv4WeLXKECAAACbgAJux0bfQa6rizLWLCjn8O8egQshq2uXC0XVJ/jeG4lSMJeL1Owl3MuI3+cwZsobE19f43/85rBgrlGQq7v//9a9tfoot6jnx//jeMPYL0/VgbxJFBWe3z//bNdWjRX9/nOdY3Z9CrBRpVF3KAhCaXDXNXvm5PK5XRYMWHNPuusf5rWtZvjdbY//+M43/7Wgt2L51r//1rS3lpiBi2v///W+INI8fFP/861FxVkW0kWZcg1BYGR5XGt414UE0RahpISXNmVEeWP//+M4xNA2hGrPF894AA7RPI4vFUeacQj5JmOuMoCPAA04QpOr18ti9pSIAh3u0QXBUQRWjbQSuotCQNoAkQEiNHNA5fEZAqIhKPDpmFzz23IkQRRsIwQNCrw/89/8L1z2Y5mR///tcobJBMRbKct2svc2dX/KW//+rlBeaT5WKULKZ4038oUWmM1BY7LA6dHaiaLquh8qGvFRtdEBNNNYJQ128O34ECKGiHZQAAkIEyQs/9NvT9sxWerNCzSJEGkSKPuXxEmSlxK7ezUt22fGtisUoqIsRShJ/+MoxMEjKj7i/EvSQI0wiQwj2WUpBYPCxWWorRRX60mcota5StWqsbo5euUSdUcrOUyCqKUyo5v5uNFUMKuqqXEhblRWM/NzUNyo6tJbsXzPR1v/9EdDaI7HXRqZ2oo4oa6oMkVYk0U2JWlsVpQyFyH6VBhBRPhtkiw77LEDkwQYNo5etlyKLhK9WUKDehJd/+M4xLci9CrG30koAJ2jBK03YiILAE5bpYidDzP87RAMOot133bdhMkO6SoL7FqnoBoQcpHFiVuYj8vqS50mmLIeio2CSs5RObm/jvsMyrQW1qHoLel1IKpJS/sNduRtuLUUHoHgRUzdazdFaAIt3Xugl5bN5/rbtSWyodATaPbHXViLlOEVCCxi4T/QUw6C6GtI8qsNNedKXP7Qx9+ZTDMep3ieeEQy/MA0lFXfV2IFz3at+1qG5Qr1xozEHBeSvSSp95ikl87ulucvw7LasQsP9MXZffwt/+NIxPZJ28J6+ZjAAFLLpbnLb2f35mxKYi5T3SydoJbOONUiE7yTwPELcXtw1TyCMw1JJbfiFLV0+1ND0avqQwwggQgiS1f82C2hUR8/w6hySoDr/hNRyDvMW//skSJdQJo7TT//zpieMkltSMf//+kYmLJWSSWc////Sf9Sqkn////9GxkksnJLOJOjSMUaTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/+MYxOEUIy5JiY1oAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"></audio>
-  <div id="acme-modal" class="acme-modal" onclick="closeAcmeModal(event)"><div class="acme-modal-inner" id="acme-modal-inner"></div></div>
+  <div id="acme-modal" class="acme-modal"><div class="acme-modal-inner" id="acme-modal-inner"></div></div>
 <script src="relationships.js"></script>
-<script>
-    const SATOSHI_IDS = ['84defb5e7db11f047b4bc58685b65654980be4a55e254a510048a71e0e43e532i0','3f409c1e27eb0ef45b2f5c0e099cd2320f055ec9fd60c5becbb9830533fb155bi0','212957fe226d237522049fa2d3cf47337ae8bc6d2e90ca21ca4a188e2933bdb2i0','5564e0402cd25efb8339715598946bb11d62120923b98be7bc4ed73d82928bf8i0','895060f4d9347d6f07be07cf4c0b9990abe8b2fb97db750b85eee240e07de1adi0'];
-    const INSCRIPTIONS_PER_PAGE = 8;
-    const DEFAULT_ORDINALS_ID = '593015b9a76a11554f0a05c3b77a4723c6baaefb8bdd4175712a7320714b8ea8i0';
-    const DEFAULT_FRACTALS_ID = 'a8c39053a557f72619115be77dfeb7bd8506c4d23dee7ddb86d5bc2aea421eeei0';
-    const DEFAULT_ACME_ID = 'DUCKMEMES';
-    const ACME_API_BASE = 'https://testnet.acme.pics/api';
-    let treeBuildVersion = 0;
-    let network = 'ordinals';
-    const DEFAULT_META = { txid: 'N/A', inscriptionNumber: 'N/A', contentType: 'N/A', contentLength: 'N/A', genesisBlock: 'N/A', address: 'N/A' };
-    const LOCAL_ORDINAL_IMAGE_MAP_URL = './assets/github-ducks/serial-map.json';
-    const LOCAL_ORDINAL_HTML_MAP_URL = './assets/github-ducks/domoducks-256-html/map.json';
-    const LOCAL_ORDINAL_GRAPH_URL = './assets/graph/ordinals-local-graph-trimmed.json';
-    const LOCAL_FRACTAL_GRAPH_URL = './assets/fractal/fractal-5050-graph.json';
-    const INSCRIPTIONS_META_URL = './inscriptions.json';
-    let LOCAL_ORDINAL_IMAGE_MAP = null;
-    let LOCAL_ORDINAL_HTML_MAP = null;
-    let LOCAL_ORDINAL_GRAPH = null;
-    let LOCAL_FRACTAL_GRAPH = null;
-    let INSCRIPTIONS_META_MAP = null;
-    async function ensureLocalMapsLoaded() {
-      if (LOCAL_ORDINAL_IMAGE_MAP && LOCAL_ORDINAL_HTML_MAP && LOCAL_ORDINAL_GRAPH && LOCAL_FRACTAL_GRAPH && INSCRIPTIONS_META_MAP) return;
-      try {
-        const [imgRes, htmlRes, graphRes, fractalGraphRes, inscriptionsRes] = await Promise.all([
-          fetch(LOCAL_ORDINAL_IMAGE_MAP_URL),
-          fetch(LOCAL_ORDINAL_HTML_MAP_URL),
-          fetch(LOCAL_ORDINAL_GRAPH_URL),
-          fetch(LOCAL_FRACTAL_GRAPH_URL),
-          fetch(INSCRIPTIONS_META_URL)
-        ]);
-        LOCAL_ORDINAL_IMAGE_MAP = imgRes.ok ? await imgRes.json() : {};
-        LOCAL_ORDINAL_HTML_MAP = htmlRes.ok ? await htmlRes.json() : {};
-        LOCAL_ORDINAL_GRAPH = graphRes.ok ? await graphRes.json() : { nodes: {}, collections: {} };
-        LOCAL_FRACTAL_GRAPH = fractalGraphRes.ok ? await fractalGraphRes.json() : { nodes: {} };
-        const inscriptionsList = inscriptionsRes.ok ? await inscriptionsRes.json() : [];
-        INSCRIPTIONS_META_MAP = Object.fromEntries((inscriptionsList || []).map(item => [item.id, item.meta || {}]));
-      } catch {
-        LOCAL_ORDINAL_IMAGE_MAP = {};
-        LOCAL_ORDINAL_HTML_MAP = {};
-        LOCAL_ORDINAL_GRAPH = { nodes: {}, collections: {} };
-        LOCAL_FRACTAL_GRAPH = { nodes: {} };
-        INSCRIPTIONS_META_MAP = {};
-      }
-    }
-    const FORCE_IMAGE_IDS = new Set([
-      '84defb5e7db11f047b4bc58685b65654980be4a55e254a510048a71e0e43e532i0',
-      '19f504c44f0388c738ca92796b940617e60eb6239f27433b2e4c136191090954i0',
-      'a1066105531b7cc234085e83c352e08405e147fc468f072762a13dc87204ac2di0',
-      'f5fb1f3b1d35a8fef29c12755a05b33ca9713a20e289b1219554842c56860974i0'
-    ]);
-    const FORCE_FRACTAL_HTML_IDS = new Set(['3767228845']);
-    const FIXED_LOCAL_IMAGE_OVERRIDES = {
-      'a1066105531b7cc234085e83c352e08405e147fc468f072762a13dc87204ac2di0': './assets/github-ducks/fixed-html/a1066105531b7cc234085e83c352e08405e147fc468f072762a13dc87204ac2di0.html',
-      'f5fb1f3b1d35a8fef29c12755a05b33ca9713a20e289b1219554842c56860974i0': './assets/github-ducks/fixed-html/f5fb1f3b1d35a8fef29c12755a05b33ca9713a20e289b1219554842c56860974i0.html'
-    };
-    function resolveLocalOrdinalsContent(id) {
-      const img = LOCAL_ORDINAL_IMAGE_MAP?.[id];
-      const html = LOCAL_ORDINAL_HTML_MAP?.[id];
-      if (FORCE_IMAGE_IDS.has(id)) {
-        if (FIXED_LOCAL_IMAGE_OVERRIDES[id]) {
-          return { content: FIXED_LOCAL_IMAGE_OVERRIDES[id], isImage: false, isHtml: true, source: 'fixed-local-html' };
-        }
-        return { content: `https://ordinals.com/preview/${id}`, isImage: true, isHtml: false, source: 'forced-preview-image' };
-      }
-      if (html?.file) return { content: `./assets/github-ducks/domoducks-256-html/${html.file}`, isImage: false, isHtml: true, source: 'local-html' };
-      if (img?.file) return { content: `./assets/github-ducks/serial-ducks-2560/${img.file}`, isImage: true, isHtml: false, source: 'local-image' };
-      return null;
-    }
-    function getActiveGraph() {
-      return network === 'fractals' ? LOCAL_FRACTAL_GRAPH : LOCAL_ORDINAL_GRAPH;
-    }
-    function getParentsFromLocalGraph(id) {
-      const activeGraph = getActiveGraph();
-      if (!activeGraph?.nodes) return [];
-      const confirmed = relationCache.get(relationKey(id));
-      if (confirmed?.parentsComplete) return confirmed.parents;
-      const node = activeGraph.nodes[id];
-      if (Array.isArray(node?.parents)) return node.parents;
-      const parents = [];
-      for (const [pid, pnode] of Object.entries(activeGraph.nodes)) {
-        if (Array.isArray(pnode?.children) && pnode.children.includes(id)) parents.push(pid);
-      }
-      return parents;
-    }
-    function findLineagePathToRoot(startId, rootId) {
-      const seen = new Set();
-      function dfs(currentId, path) {
-        if (currentId === rootId) return path;
-        if (seen.has(currentId)) return null;
-        seen.add(currentId);
-        const parents = getParentsFromLocalGraph(currentId) || [];
-        for (const p of parents) {
-          const found = dfs(p, [...path, p]);
-          if (found) return found;
-        }
-        return null;
-      }
-      return dfs(startId, []);
-    }
-    function validateInscriptionId(id) {
-      if (network === 'acme') return typeof id === 'string' && id.length > 0;
-      return /^[0-9a-fA-F]{64}i\d+$/.test(id);
-    }
-    function truncate(str, length = 20) {
-      if (typeof str !== 'string' || str === 'N/A') return 'N/A';
-      return str.length > length ? str.slice(0, length) + '...' : str;
-    }
-    async function fetchInscriptionData(id, depth = 0, visited = new Set()) {
-      const chain = network;
-      let data = await fetchInscriptionContent(id, depth, visited);
-      const saved = chain === network ? getActiveGraph()?.nodes?.[id] : null;
-      if (data && saved?.relationshipsVerifiedAt) data = {...data, parentsComplete: true, childrenComplete: true};
-      if (data && depth === 0) data = applyRelationships(data, await loadRelationships(id, chain));
-      if (data && chain === network) familyRecords.set(id, data);
-      return data;
-    }
-    async function fetchInscriptionContent(id, depth = 0, visited = new Set()) {
-      await ensureLocalMapsLoaded();
-
-      if (visited.has(id)) {
-        return { id, content: 'https://placehold.co/150x150?text=Self-Ref', isImage: true, isHtml: false, number: 'N/A', meta: { ...DEFAULT_META }, parents: [], grandparents: [], greatGrandparents: [], children: [] };
-      }
-      visited.add(id);
-      if (!validateInscriptionId(id)) {
-        return { id, content: 'https://placehold.co/150x150?text=Invalid+ID', isImage: true, isHtml: false, number: 'N/A', meta: { ...DEFAULT_META }, parents: [], grandparents: [], greatGrandparents: [], children: [] };
-      }
-      const isFractal = network === 'fractals';
-      const isAcme = network === 'acme';
-      const baseUrl = isFractal ? 'https://ordinals.fractalbitcoin.io' : 'https://ordinals.com';
-      const graphNode = isFractal ? LOCAL_FRACTAL_GRAPH?.nodes?.[id] : LOCAL_ORDINAL_GRAPH?.nodes?.[id];
-      if (isAcme) {
-        try {
-          const safeId = encodeURIComponent(id);
-          const [assetRes, itemsRes, contentMetaRes, cortexRes, tagsRes] = await Promise.all([
-            fetch(`${ACME_API_BASE}/assets/${safeId}`),
-            depth === 0 ? fetch(`${ACME_API_BASE}/cortex/collections/${safeId}/items?limit=500`) : Promise.resolve({ ok: false }),
-            fetch(`${ACME_API_BASE}/assets/${safeId}/content/metadata`).catch(() => ({ ok: false })),
-            fetch(`${ACME_API_BASE}/assets/${safeId}/cortex`).catch(() => ({ ok: false })),
-            fetch(`${ACME_API_BASE}/assets/${safeId}/tags`).catch(() => ({ ok: false }))
-          ]);
-          const assetJson = assetRes.ok ? await assetRes.json() : {};
-          const assetData = assetJson?.result || assetJson || {};
-          const contentMetaJson = contentMetaRes.ok ? await contentMetaRes.json() : {};
-          const contentMeta = contentMetaJson?.result || contentMetaJson || {};
-          const cortexJson = cortexRes.ok ? await cortexRes.json() : {};
-          const cortexData = cortexJson?.result || cortexJson || {};
-          const tagsJson = tagsRes.ok ? await tagsRes.json() : {};
-          const tagsData = tagsJson?.result || [];
-          const itemsJson = (depth === 0 && itemsRes.ok) ? await itemsRes.json() : { result: [] };
-          const children = Array.isArray(itemsJson?.result)
-            ? itemsJson.result.map(a => a?.reference || a?.asset || a?.asset_name).filter(Boolean)
-            : [];
-          return {
-            id,
-            content: `${ACME_API_BASE}/assets/${safeId}/content`,
-            isImage: true,
-            isHtml: false,
-            number: assetData?.asset_name || id,
-            meta: {
-              txid: assetData?.asset_longname || assetData?.asset_name || id,
-              inscriptionNumber: assetData?.asset_name || id,
-              contentType: contentMeta?.mime_type || assetData?.mime_type || assetData?.content_type || 'N/A',
-              contentLength: contentMeta?.content_size || assetData?.content_size || 'N/A',
-              genesisBlock: assetData?.first_issuance_block_index ?? assetData?.block_index ?? 'N/A',
-              address: assetData?.issuer || 'N/A',
-              acmeType: contentMeta?.mime_type || assetData?.mime_type || 'N/A',
-              acmeStorage: contentMeta?.storage_type || 'N/A',
-              acmeUaid: (assetData?.first_issuance_block_index != null && assetData?.first_issuance_tx_index != null)
-                ? `${assetData.first_issuance_block_index}|${assetData.first_issuance_tx_index}`
-                : (assetData?.asset_id ?? 'N/A'),
-              acmeTags: (Array.isArray(tagsData) && tagsData.length)
-                ? [...new Set(tagsData.map(t => (t?.tag || t?.name || '').toString().trim().toLowerCase()).filter(Boolean))].join(', ')
-                : extractAcmeTags(assetData, cortexData),
-              acmeName: assetData?.asset_name || id,
-              acmeContentUrl: `${ACME_API_BASE}/assets/${safeId}/content`,
-              acmeArweaveUrl: contentMeta?.arweave_url || ''
-            },
-            parents: id === DEFAULT_ACME_ID ? [] : [DEFAULT_ACME_ID],
-            grandparents: [],
-            greatGrandparents: [],
-            children
-          };
-        } catch (err) {
-          console.error('ACME fetch error for', id, err);
-          return { id, content: 'https://placehold.co/150x150?text=ACME+Error', isImage: true, isHtml: false, number: id, meta: { ...DEFAULT_META }, parents: [], grandparents: [], greatGrandparents: [], children: [] };
-        }
-      }
-      const previewBaseUrl = isFractal ? 'https://fractal-static.unisat.io/preview' : 'https://ordinals.com/preview';
-      const contentBaseUrl = isFractal ? 'https://ordinals.fractalbitcoin.io/content' : 'https://ordinals.com/content';
-      const inscriptionUrl = isFractal ? `https://open-api-fractal.unisat.io/v1/indexer/inscription/info/${id}` : `https://ordinals.com/r/inscription/${id}`;
-      let content = `${previewBaseUrl}/${id}`;
-      let isImage = true;
-      let isHtml = false;
-      if (isFractal && FORCE_FRACTAL_HTML_IDS.has(String(id))) {
-        content = `${contentBaseUrl}/${id}`;
-        isImage = false;
-        isHtml = true;
-      }
-      const localOverride = network === 'ordinals' ? resolveLocalOrdinalsContent(id) : null;
-      if (localOverride) {
-        content = localOverride.content;
-        isImage = localOverride.isImage;
-        isHtml = localOverride.isHtml;
-      }
-      let number = 'N/A';
-      const meta = { ...DEFAULT_META };
-
-      if (graphNode) {
-        meta.txid = graphNode.txid || 'N/A';
-        meta.inscriptionNumber = graphNode.number ?? 'N/A';
-        meta.contentType = graphNode.contentType || 'N/A';
-        meta.contentLength = graphNode.contentLength || 'N/A';
-        meta.genesisBlock = graphNode.genesisBlock ?? 'N/A';
-        meta.address = graphNode.address || 'N/A';
-        number = graphNode.number ?? 'N/A';
-
-        if (!graphNode.local?.path && !String(meta.contentType).startsWith('image/')) {
-          content = `${contentBaseUrl}/${id}`;
-          isImage = false;
-          isHtml = true;
-        }
-        if (graphNode.local?.path) {
-          content = graphNode.local.path;
-          isImage = graphNode.local.type === 'image-content';
-          isHtml = !isImage;
-        }
-
-        const filteredParents = getParentsFromLocalGraph(id);
-        const children = Array.isArray(graphNode.children) ? graphNode.children : [];
-
-        let grandparents = [];
-        if (filteredParents.length > 0) {
-          const gpIds = [...new Set(filteredParents.flatMap(p => getParentsFromLocalGraph(p)))];
-          grandparents = gpIds.map(gp => {
-            const activeGraph = getActiveGraph();
-            const gpNode = activeGraph?.nodes?.[gp] || {};
-            const local = isFractal ? gpNode.local : (gpNode.local || resolveLocalOrdinalsContent(gp));
-            return {
-              id: gp,
-              content: local?.path || `${baseUrl}/content/${gp}`,
-              isImage: local ? local.type === 'image-content' : String(gpNode.contentType).startsWith('image/'),
-              isHtml: local ? local.type !== 'image-content' : !String(gpNode.contentType).startsWith('image/'),
-              number: gpNode.number ?? 'N/A',
-              meta: {
-                txid: gpNode.txid || 'N/A',
-                inscriptionNumber: gpNode.number ?? 'N/A',
-                contentType: gpNode.contentType || 'N/A',
-                contentLength: gpNode.contentLength || 'N/A',
-                genesisBlock: gpNode.genesisBlock ?? 'N/A',
-                address: gpNode.address || 'N/A'
-              }
-            };
-          });
-        }
-
-        return { id, content, isImage, isHtml, number, meta, parents: filteredParents, grandparents, greatGrandparents: [], children };
-      }
-      try {
-        const inscriptionResponse = await fetch(inscriptionUrl);
-        if (inscriptionResponse.ok) {
-          const json = await inscriptionResponse.json();
-          if (isFractal) {
-            meta.txid = json.data?.inscriptionId || 'N/A';
-            meta.inscriptionNumber = json.data?.inscriptionNumber ?? 'N/A';
-            meta.contentType = json.data?.contentType || 'N/A';
-            meta.contentLength = json.data?.contentLength || 'N/A';
-            meta.genesisBlock = json.data?.height || 'N/A';
-            meta.address = json.data?.address || 'N/A';
-            number = json.data?.inscriptionNumber ?? 'N/A';
-          } else {
-            meta.txid = json.id || 'N/A';
-            meta.inscriptionNumber = json.number ?? 'N/A';
-            meta.contentType = json.content_type || 'N/A';
-            meta.contentLength = json.content_length || 'N/A';
-            meta.genesisBlock = json.height ?? 'N/A';
-            meta.address = json.address || 'N/A';
-            number = json.number ?? 'N/A';
-          }
-        }
-        try {
-          if (!localOverride) {
-            const head = await fetch(content, { method: 'HEAD' });
-            const type = head.headers.get('content-type') || '';
-            if (head.status >= 400 || !type.startsWith('image/')) {
-              content = `${contentBaseUrl}/${id}`;
-              const head2 = await fetch(content, { method: 'HEAD' });
-              const type2 = head2.headers.get('content-type') || '';
-              if (!type2.startsWith('image/')) { isImage = false; isHtml = true; }
-            }
-          }
-        } catch { if (!localOverride) content = 'https://placehold.co/150x150?text=Error'; }
-        const [parentsRes, childrenRes] = await Promise.all([
-          fetch(`${baseUrl}/r/parents/${id}`).catch(() => ({ ok: false })),
-          depth === 0 ? fetch(`${baseUrl}/r/children/${id}`).catch(() => ({ ok: false })) : { ok: false }
-        ]);
-        const parentsData = parentsRes.ok ? await parentsRes.json() : { ids: [] };
-        const childrenData = depth === 0 && childrenRes.ok ? await childrenRes.json() : { ids: [] };
-        const filteredParents = (parentsData.ids || []);
-        const filteredChildren = (childrenData.ids || []);
-        let grandparents = [], greatGrandparents = [];
-        if (depth < 1 && filteredParents.length > 0) {
-          const gpMap = new Map();
-          for (const p of filteredParents) {
-            const pData = await fetchInscriptionData(p, depth + 1, visited);
-            if (pData) {
-              for (const gp of pData.parents) {
-                if (!gpMap.has(gp)) {
-                  const ggData = await fetchInscriptionData(gp, depth + 2, visited);
-                  if (ggData) {
-                    gpMap.set(gp, ggData);
-                  }
-                }
-              }
-            }
-          }
-          grandparents = Array.from(gpMap.values());
-        }
-        return { id, content, isImage, isHtml, number, meta, parents: filteredParents, grandparents, greatGrandparents, children: filteredChildren };
-      } catch (err) {
-        console.error('Fetch error for', id, err);
-        return { id, content: 'https://placehold.co/150x150?text=Error', isImage: true, isHtml: false, number: 'N/A', meta: { ...DEFAULT_META }, parents: [], grandparents: [], greatGrandparents: [], children: [] };
-      }
-    }
-    function getInscriptionTrait(id, traitName) {
-      const attrs = INSCRIPTIONS_META_MAP?.[id]?.attributes;
-      if (!Array.isArray(attrs)) return 'N/A';
-      const found = attrs.find(a => (a?.trait_type || '').toUpperCase() === traitName.toUpperCase());
-      return found?.value || 'N/A';
-    }
-    function extractAcmeTags(assetData = {}, cortexData = {}) {
-      const tags = [];
-      const fromArray = (arr) => Array.isArray(arr) ? arr : [];
-      const pushTag = (t) => {
-        if (!t) return;
-        if (typeof t === 'string') return tags.push(t);
-        tags.push(t?.name || t?.value || t?.tag || t?.label || '');
-      };
-      fromArray(assetData.tags).forEach(pushTag);
-      fromArray(assetData.cortex_tags).forEach(pushTag);
-      fromArray(assetData.cortex?.tags).forEach(pushTag);
-      fromArray(cortexData.tags).forEach(pushTag);
-      fromArray(cortexData?.result?.tags).forEach(pushTag);
-      fromArray(cortexData?.result?.metadata?.tags).forEach(pushTag);
-      return [...new Set(tags.map(t => (t || '').toString().trim().toLowerCase()).filter(Boolean))].join(', ') || 'N/A';
-    }
-    function createNode(id, content, isHtml, isImage, levelType, index, number, meta = { ...DEFAULT_META }) {
-
-      const node = document.createElement('div');
-      node.className = 'node';
-      node.dataset.role = levelType;
-      node.dataset.id = id;
-      const label = levelType === 'great-grandparent' ? `Great-Grandparent #${index + 1}` :
-                    levelType === 'grandparent' ? `Grandparent #${index + 1}` :
-                    levelType === 'parent' ? `Parent #${index + 1}` :
-                    levelType === 'main' ? 'Focused inscription' :
-                    levelType === 'sibling' ? `Sibling #${index + 1}` : `Child #${index + 1}`;
-      const isAcme = network === 'acme';
-      const satoshiText = SATOSHI_IDS.includes(id) ? '<div class="satoshi-text">(Sent to Satoshi)</div>' : '';
-      const forceImgZoom = FORCE_IMAGE_IDS.has(id);
-      const imgStyle = forceImgZoom ? 'style="object-fit: contain; object-position: center; image-rendering: pixelated;"' : '';
-      const isCollection256 = network === 'ordinals' && !!INSCRIPTIONS_META_MAP?.[id];
-      const rawDuckName = isCollection256 ? (INSCRIPTIONS_META_MAP[id]?.name || '') : '';
-      const duckName = rawDuckName === 'Logo' ? '' : rawDuckName;
-      const assetDisplayName = isAcme ? (meta.acmeName || id) : duckName;
-      const duckSex = isCollection256 ? getInscriptionTrait(id, 'SEX') : 'N/A';
-      const duckBreed = isCollection256 ? getInscriptionTrait(id, 'BREED') : 'N/A';
-      const quackEnabled = isHtml && /^\.\/assets\/github-ducks\/(?:domoducks-256-html|domoduck-gen2)\/[0-9a-f]{64}i\d+\.html$/i.test(content);
-      const contentType = (meta.contentType || '').toLowerCase();
-      const isLikelyVideoAsset = isAcme && /world|video|mp4/.test((id || '').toLowerCase());
-      const isVideo = contentType.startsWith('video/') || contentType.includes('mp4') || isLikelyVideoAsset;
-      const isFractalReinscriptionText = network === 'fractals' && (String(id) === '3767228845' || String(number) === '3767228845');
-      const mediaUrl = isAcme ? (meta.acmeContentUrl || content) : content;
-      const mediaAltUrl = isAcme ? (meta.acmeArweaveUrl || '') : '';
-      const display = quackEnabled
-        ? `<div class="duck-visual" data-quack-enabled="1">
-             <iframe src="${content}" title="Interactive duck inscription" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe>
-           </div>`
-        : (isFractalReinscriptionText
-          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#6f7c96;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:8px;">Reinscriptions</div>`
-          : (isVideo
-          ? `<video data-acme-primary="${mediaUrl}" data-acme-fallback="${mediaAltUrl}" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#6f7c96;" onerror="if(this.dataset.acmeFallback){this.src=this.dataset.acmeFallback;this.load();}else{this.outerHTML='<iframe src=\'${mediaUrl}\' sandbox=\'allow-scripts allow-same-origin\'></iframe>'}">
-               <source src="${mediaUrl}" type="video/mp4">
-               ${mediaAltUrl ? `<source src="${mediaAltUrl}" type="video/mp4">` : ''}
-             </video>`
-          : (isImage
-            ? `<img src="${content}" ${imgStyle} onerror="this.src='https://placehold.co/150x150?text=No+image+available';" alt="Inscription">`
-            : `<iframe src="${content}" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe>`)));
-      const sizeText = meta.contentLength !== 'N/A' ? `${meta.contentLength} bytes` : 'N/A';
-      node.setAttribute('role', 'button');
-      node.tabIndex = 0;
-      const nodeAction = levelType === 'main' && quackEnabled ? 'Quack.' : 'Show descendants.';
-      node.setAttribute('aria-label', `${label}, inscription ${number}. ${nodeAction}`);
-      node.innerHTML = `<div class="card-front"><div class="card-art">${display}</div><div class="node-text"><button type="button" class="number" title="${levelType === 'main' && quackEnabled ? 'Quack' : 'Explore this inscription'}">#${escapeHTML(number)}</button><div class="label">${duckName ? escapeHTML(duckName) : label}</div>${satoshiText}</div></div>`;
-      node.inscriptionRecord = {id, number, meta, duckName};
-      const select = (restoreFocus) => {
-        if (levelType !== 'main') {
-          const peerContext = levelType === 'sibling' ? {
-            page: pages.siblings.page,
-            order: Array.from(node.parentElement.querySelectorAll('.node'), peer => peer.dataset.id)
-          } : null;
-          buildTree(id, { restoreFocus, preserveView: true, peerContext });
-        } else if (quackEnabled) {
-          const hasAudio = animateDuck(node.querySelector('.duck-visual iframe'));
-          const detailHasAudio = animateDuck(document.querySelector('#details-panel .duck-visual iframe'), hasAudio === 'native');
-          if ([hasAudio, detailHasAudio].includes('silent') && ![hasAudio, detailHasAudio].includes('native')) playQuack();
-        }
-      };
-      node.querySelector('.number').onclick = (event) => {
-        event.stopPropagation();
-        select(event.detail === 0);
-      };
-      node.addEventListener('click', () => select(false));
-      node.addEventListener('keydown', (event) => {
-        if (event.target !== node || (event.key !== 'Enter' && event.key !== ' ')) return;
-        event.preventDefault();
-        select(true);
-      });
-      return node;
-    }
-
-    function animateDuck(frame, muted = false) {
-      const duck = frame?.contentWindow;
-      if (typeof duck?.toggleDuck !== 'function') return null;
-      const closedMouth = frame.contentDocument.getElementById('image1');
-      if (closedMouth?.classList.contains('hidden')) return null;
-
-      const audio = frame.contentDocument.getElementById('duckSound');
-      if (audio) audio.muted = muted;
-      duck.toggleDuck();
-      if (!audio) {
-        // Gen2 inscriptions toggle the artwork without sound or a reset timer.
-        setTimeout(() => {
-          if (frame.isConnected && closedMouth?.classList.contains('hidden')) duck.toggleDuck();
-        }, 350);
-      }
-      return audio ? 'native' : 'silent';
-    }
-
-    function playQuack() {
-      const audio = document.getElementById('duckSound');
-      if (!audio) return;
-      audio.currentTime = 0;
-      audio.play().catch(() => {});
-    }
-    function openAcmeModalFromNode(node) {
-      const modal = document.getElementById('acme-modal');
-      const inner = document.getElementById('acme-modal-inner');
-      if (!modal || !inner) return;
-      const media = node.querySelector('img, video, iframe');
-      if (!media) return;
-      if (media.tagName === 'IMG') inner.innerHTML = `<img src="${media.src}" alt="asset">`;
-      else if (media.tagName === 'VIDEO') {
-        const primary = media.getAttribute('data-acme-primary') || media.currentSrc || media.src;
-        const fallback = media.getAttribute('data-acme-fallback') || '';
-        inner.innerHTML = `<video controls autoplay loop muted playsinline preload="auto" style="background:#000;">
-          <source src="${primary}" type="video/mp4">
-          ${fallback ? `<source src="${fallback}" type="video/mp4">` : ''}
-        </video>`;
-      }
-      else inner.innerHTML = `<iframe src="${media.src}" sandbox="allow-scripts allow-same-origin"></iframe>`;
-      modal.classList.add('open');
-    }
-    function closeAcmeModal(event) {
-      const modal = document.getElementById('acme-modal');
-      const inner = document.getElementById('acme-modal-inner');
-      modal?.classList.remove('open');
-      if (inner) inner.innerHTML = '';
-    }
-    const pages = {
-      siblings: { label: 'Siblings', role: 'sibling', ids: [], page: 1, focusRow: 0, loading: false },
-      children: { label: 'Children', role: 'child', ids: [], page: 1, loading: false, complete: false }
-    };
-
-    for (const [group, pager] of Object.entries(pages)) {
-      pager.navigation = document.getElementById(`${group}-pagination`);
-      pager.previous = document.getElementById(`${group}-prev`);
-      pager.next = document.getElementById(`${group}-next`);
-      pager.status = document.getElementById(`${group}-page`);
-      pager.previous.onclick = () => changePage(group, -1);
-      pager.next.onclick = () => changePage(group, 1);
-    }
-
-    function updatePagination(building = false) {
-      for (const pager of Object.values(pages)) {
-        const count = Math.ceil(pager.ids.length / INSCRIPTIONS_PER_PAGE);
-        pager.navigation.hidden = count <= 1;
-        pager.previous.disabled = building || pager.loading || pager.page <= 1;
-        pager.next.disabled = building || pager.loading || pager.page >= count;
-        pager.status.textContent = count > 1 ? `${pager.label} ${pager.page} / ${count}` : '';
-      }
-    }
-
-    async function getSiblingPage(inscription, peerContext) {
-      const parentChildren = await Promise.all(inscription.parents.map(async id => {
-        const known = relativesFor(id);
-        if (known.childrenComplete) return known.children;
-        const live = await loadRelationships(id);
-        return live.children ?? known.children;
-      }));
-      const peers = [...new Set(parentChildren.flat())];
-      const index = Math.max(0, peers.indexOf(inscription.id));
-      const ids = peers.filter(id => id !== inscription.id);
-      const lastPage = Math.max(1, Math.ceil(ids.length / INSCRIPTIONS_PER_PAGE));
-      if (!peerContext) {
-        return {ids, page: Math.min(lastPage, Math.floor(index / INSCRIPTIONS_PER_PAGE) + 1), focusRow: 0};
-      }
-
-      const siblingIds = new Set(ids);
-      const visible = peerContext.order.filter(id => id === inscription.id || siblingIds.has(id));
-      const visibleSiblings = new Set(visible.filter(id => id !== inscription.id));
-      const orderedIds = ids.filter(id => !visibleSiblings.has(id));
-      const page = Math.min(lastPage, peerContext.page);
-      orderedIds.splice((page - 1) * INSCRIPTIONS_PER_PAGE, 0, ...visibleSiblings);
-      return {ids: orderedIds, page, focusRow: Math.max(0, visible.indexOf(inscription.id))};
-    }
-
-    async function loadPageNodes({ids, role, page, complete}, version) {
-      const nodes = document.createDocumentFragment();
-      const start = (page - 1) * INSCRIPTIONS_PER_PAGE;
-      const results = await Promise.allSettled(ids.slice(start, start + INSCRIPTIONS_PER_PAGE).map(id => fetchInscriptionData(id, 1)));
-      if (version !== treeBuildVersion) return null;
-
-      results.forEach((result, index) => {
-        if (result.status !== 'fulfilled' || !result.value) return;
-        const {id, content, isHtml, isImage, number, meta} = result.value;
-        nodes.appendChild(createNode(id, content, isHtml, isImage, role, start + index, number, meta));
-      });
-      if (!nodes.childElementCount && (role === 'child' || ids.length)) {
-        const message = document.createElement('div');
-        message.className = 'no-items';
-        message.textContent = ids.length ? 'Could not load inscriptions on this page'
-          : complete ? 'No children recorded' : 'Child links not verified';
-        nodes.appendChild(message);
-      }
-      return nodes;
-    }
-
-    function collectNodeRecords() {
-      nodeRecords.clear();
-      for (const node of treeCanvas.querySelectorAll('.node')) {
-        nodeRecords.set(node.dataset.id, node.inscriptionRecord);
-      }
-    }
-
-    async function changePage(group, offset) {
-      const pager = pages[group];
-      const level = document.getElementById(`${group}-level`);
-      if (!level || pager.loading) return;
-      const page = pager.page + offset;
-      if (page < 1 || page > Math.ceil(pager.ids.length / INSCRIPTIONS_PER_PAGE)) return;
-
-      const version = treeBuildVersion;
-      pager.loading = true;
-      updatePagination();
-      try {
-        const nodes = await loadPageNodes({...pager, page}, version);
-        if (!nodes) return;
-        level.querySelectorAll(`.node[data-role="${pager.role}"], .no-items`).forEach(node => node.remove());
-        if (group === 'siblings') {
-          const selected = level.querySelector('[data-role="main"]');
-          selected.before(...Array.from(nodes.querySelectorAll('.node')).slice(0, pager.focusRow));
-        }
-        level.insertBefore(nodes, pager.navigation);
-        pager.page = page;
-        collectNodeRecords();
-        decorateTree();
-      } finally {
-        pager.loading = false;
-        if (version === treeBuildVersion) updatePagination();
-      }
-    }
-
-    async function buildTree(inscriptionId, { restoreFocus = false, preserveView = false, peerContext = null } = {}) {
-      await ensureLocalMapsLoaded();
-      const raw = String(inscriptionId).trim();
-      const linked = raw.match(/^https:\/\/(?:ord\.net|ordinals\.com)\/inscription\/([^/?#]+)\/?$/i);
-      const query = linked ? linked[1] : raw.replace(/^#/, '');
-      if (/^\d+$/.test(query)) {
-        const match = Object.values(getActiveGraph()?.nodes || {}).find(item => String(item.number) === query);
-        if (match) inscriptionId = match.id;
-      } else inscriptionId = query;
-      const tree = document.createDocumentFragment();
-      const errorDiv = document.getElementById('error');
-      const loadingDiv = document.getElementById('loading');
-      if (!validateInscriptionId(inscriptionId)) { errorDiv.textContent = 'Enter a valid inscription ID: a transaction hash followed by i and its index.'; return; }
-      const version = ++treeBuildVersion;
-      document.getElementById('inscription-id').value = inscriptionId;
-      errorDiv.textContent = '';
-      loadingDiv.hidden = false;
-      document.getElementById('fetch-btn').disabled = true;
-      updatePagination(true);
-      let mainData = null;
-      try {
-        mainData = await fetchInscriptionData(inscriptionId);
-        if (version !== treeBuildVersion) return;
-        if (!mainData) {
-          throw new Error('This inscription is excluded or could not be loaded.');
-        }
-      } catch (err) {
-        if (version !== treeBuildVersion) return;
-        errorDiv.textContent = 'Error loading main inscription: ' + (err.message || 'Unknown error');
-        loadingDiv.hidden = true;
-        document.getElementById('fetch-btn').disabled = false;
-        updatePagination();
-        return;
-      }
-      try {
-        familyRecords.set(mainData.id, mainData);
-        const isStartRoot = (network === 'ordinals' && inscriptionId === DEFAULT_ORDINALS_ID)
-          || (network === 'fractals' && inscriptionId === DEFAULT_FRACTALS_ID)
-          || (network === 'acme' && inscriptionId === DEFAULT_ACME_ID);
-
-        let renderedLineage = false;
-        if (network === 'ordinals' && !isStartRoot && mainData.parents.length === 1) {
-          const lineage = findLineagePathToRoot(inscriptionId, DEFAULT_ORDINALS_ID);
-          if (Array.isArray(lineage) && lineage.length) {
-            const topDown = lineage.slice().reverse();
-            for (let i = 0; i < topDown.length; i++) {
-              const ancestorId = topDown[i];
-              const ancestorData = await fetchInscriptionData(ancestorId, 1);
-              if (version !== treeBuildVersion) return;
-              if (!ancestorData) continue;
-              const level = document.createElement('div');
-              level.className = 'level';
-              const levelType = i === 0 ? 'great-grandparent' : 'parent';
-              const node = createNode(ancestorId, ancestorData.content, ancestorData.isHtml, ancestorData.isImage, levelType, 0, ancestorData.number, ancestorData.meta);
-              if (node) {
-                const labelEl = node.querySelector('.label');
-                if (labelEl) {
-                  const distance = topDown.length - i;
-                  labelEl.textContent = i === 0 ? 'Root #256' : distance === 1 ? 'Parent' : distance === 2 ? 'Grandparent' : distance === 3 ? 'Great-grandparent' : `${distance} generations back`;
-                }
-                level.appendChild(node);
-                tree.appendChild(level);
-              }
-            }
-            renderedLineage = true;
-          }
-        }
-
-        if (!renderedLineage && !isStartRoot) {
-          ['greatGrandparents', 'grandparents'].forEach(type => {
-            const items = mainData[type] || [];
-            if (!items.length) return;
-            const level = document.createElement('div');
-            level.className = 'level';
-            if (items.length > 1) level.innerHTML = '<div class="horizontal-line"></div>';
-            items.forEach((item, i) => {
-              const levelName = type === 'greatGrandparents' ? 'great-grandparent' : 'grandparent';
-              const node = createNode(item.id, item.content, item.isHtml, item.isImage, levelName, i, item.number, item.meta);
-              if (node) level.appendChild(node);
-            });
-            tree.appendChild(level);
-          });
-        }
-
-        if (!isStartRoot && mainData.parents.length > 1) {
-          const parentLevel = document.createElement('div');
-          parentLevel.className = 'level';
-          parentLevel.innerHTML = '<div class="horizontal-line"></div>';
-          for (let i = 0; i < mainData.parents.length; i++) {
-            const parentId = mainData.parents[i];
-            try {
-              const parentData = await fetchInscriptionData(parentId, 1);
-              if (version !== treeBuildVersion) return;
-              if (parentData) {
-                const node = createNode(parentId, parentData.content, parentData.isHtml, parentData.isImage, 'parent', i, parentData.number, parentData.meta);
-                if (node) parentLevel.appendChild(node);
-              }
-            } catch (e) {
-              console.warn('Failed to load parent', parentId);
-            }
-          }
-          tree.appendChild(parentLevel);
-        } else if (!renderedLineage && !isStartRoot) {
-          const parentLevel = document.createElement('div');
-          parentLevel.className = 'level';
-          if (mainData.parents.length === 1) {
-            try {
-              const parentData = await fetchInscriptionData(mainData.parents[0], 1);
-              if (version !== treeBuildVersion) return;
-              if (parentData) {
-                const node = createNode(mainData.parents[0], parentData.content, parentData.isHtml, parentData.isImage, 'parent', 0, parentData.number, parentData.meta);
-                if (node) parentLevel.appendChild(node);
-              }
-            } catch (e) {
-              console.warn('Failed to load parent', mainData.parents[0]);
-            }
-          } else {
-            parentLevel.innerHTML = `<div class="no-items">${mainData.parentsComplete ? 'No parents recorded' : 'Parent links not verified'}</div>`;
-          }
-          tree.appendChild(parentLevel);
-        }
-        const mainLevel = document.createElement('div');
-        mainLevel.className = 'level';
-        mainLevel.id = 'siblings-level';
-        const mainNode = createNode(inscriptionId, mainData.content, mainData.isHtml, mainData.isImage, 'main', 0, mainData.number, mainData.meta);
-        tree.appendChild(mainLevel);
-        const childrenLevel = document.createElement('div');
-        childrenLevel.className = 'level children';
-        childrenLevel.id = 'children-level';
-        tree.appendChild(childrenLevel);
-        const childPage = {ids: mainData.children, page: 1, complete: mainData.childrenComplete};
-        const [siblings, childNodes] = await Promise.all([
-          getSiblingPage(mainData, peerContext),
-          loadPageNodes({...pages.children, ...childPage}, version)
-        ]);
-        if (version !== treeBuildVersion) return;
-        const siblingNodes = await loadPageNodes({...pages.siblings, ...siblings}, version);
-        if (!siblingNodes || !childNodes) return;
-
-        siblingNodes.insertBefore(mainNode, siblingNodes.querySelectorAll('.node')[siblings.focusRow] ?? null);
-        mainLevel.append(siblingNodes, pages.siblings.navigation);
-        childrenLevel.append(childNodes, pages.children.navigation);
-        Object.assign(pages.siblings, siblings);
-        Object.assign(pages.children, childPage);
-        const previousPosition = [treeViewport.scrollLeft, treeViewport.scrollTop];
-        treeCanvas.replaceChildren(tree);
-        collectNodeRecords();
-        if (preserveView) {
-          treeViewport.scrollTo(...previousPosition);
-        } else {
-          setTreeZoom(1);
-          treeViewport.scrollTo(0, 0);
-        }
-        renderDetails(inscriptionId);
-        renderLineageBreadcrumb(inscriptionId);
-        decorateTree();
-        focusGraphNode();
-        if (restoreFocus) mainNode?.focus({ preventScroll: true });
-      } catch (err) {
-        if (version !== treeBuildVersion) return;
-        console.error('Error rendering tree:', err);
-        errorDiv.textContent = 'Could not load the selected lineage.';
-      } finally {
-        if (version === treeBuildVersion) {
-          loadingDiv.hidden = true;
-          document.getElementById('fetch-btn').disabled = false;
-          updatePagination();
-        }
-      }
-    }
-    document.getElementById('search-form').onsubmit = (event) => {
-      event.preventDefault();
-      const id = document.getElementById('inscription-id').value.trim();
-      if (id) buildTree(id);
-    };
-    document.getElementById('reset-btn').onclick = () => {
-      const defaultId = network === 'fractals' ? DEFAULT_FRACTALS_ID : (network === 'acme' ? DEFAULT_ACME_ID : DEFAULT_ORDINALS_ID);
-      document.getElementById('inscription-id').value = defaultId;
-      buildTree(defaultId);
-    };
-    document.getElementById('network-toggle').onchange = (e) => {
-      network = e.target.value;
-      familyRecords.clear();
-      const acmeNote = document.getElementById('acme-note');
-      if (acmeNote) acmeNote.style.display = network === 'acme' ? 'block' : 'none';
-      const defaultId = network === 'fractals' ? DEFAULT_FRACTALS_ID : (network === 'acme' ? DEFAULT_ACME_ID : DEFAULT_ORDINALS_ID);
-      document.getElementById('inscription-id').value = defaultId;
-      buildTree(defaultId);
-    };
-    window.onload = () => {
-      const acmeNote = document.getElementById('acme-note');
-      if (acmeNote) acmeNote.style.display = network === 'acme' ? 'block' : 'none';
-      buildTree(new URLSearchParams(location.search).get('inscription') || document.getElementById('inscription-id').value.trim());
-    };
-  </script>
-  <script src="ui.js"></script>
+<script src="glitch-artwork.js"></script>
+<script src="collection-metadata.js"></script>
+<script src="lineage-graph.js"></script>
+  <script src="inscription-details.js"></script>
 </body>
 </html>
