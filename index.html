@@ -17,11 +17,11 @@
     connect-src 'self' https://api.bisdex.io wss://memflow.satflow.com https://ord.net https://ordinals.com https://open-api-fractal.unisat.io https://open-api.unisat.io https://fractal-static.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
   ">
   <title>Domoducks Family Tree</title>
-  <link rel="stylesheet" href="domoducks-guide.css">
+  <link rel="stylesheet" href="domoducks-responsive.css">
   <script src="quaq-market.js?v=clean-header" defer></script>
   <script src="satflow-sales.js" defer></script>
-  <script src="holders.js?v=collection-tools" defer></script>
-  <script src="wallet-collections.js" defer></script>
+  <script src="holder-rankings.js" defer></script>
+  <script src="collection-addresses.js" defer></script>
   <script src="project-guide.js" defer></script>
 </head>
 <body>
@@ -72,13 +72,8 @@
         <div class="wallet-toolbar">
           <button class="secondary" id="projects-trigger" type="button" aria-haspopup="dialog" aria-controls="projects-dialog">Domoduck Projects</button>
           <button class="secondary" id="holder-trigger" type="button" aria-haspopup="dialog" aria-controls="holder-dialog">Ranking</button>
-          <div class="wallet-controls">
-            <button class="secondary" id="wallet-collection" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">My collection</button>
-            <button class="primary wallet-trigger" id="wallet-trigger" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">
-              <span id="wallet-trigger-label">Connect UniSat</span>
-              <span id="wallet-trigger-disconnect" class="wallet-trigger-disconnect" aria-hidden="true" hidden>Disconnect wallet</span>
-            </button>
-          </div>
+          <button class="secondary" id="wallet-collection" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">Collection</button>
+          <button class="primary" id="wallet-lookup-trigger" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">Wallet lookup</button>
         </div>
       </section>
     <form class="search-bar" id="search-form">
@@ -110,6 +105,9 @@
               <button type="button" id="children-next" aria-label="Next children page">Next</button>
             </nav>
           </div>
+      </section>
+      <aside id="details-panel" class="details-panel" aria-label="Inscription details"><div class="details-empty"><h2>Inscription details</h2><p>Select a node to see its details and children.</p></div></aside>
+      <div class="workspace-extras">
         <section class="project-summary" aria-labelledby="project-summary-title">
           <div class="summary-intro">
             <h3 id="project-summary-title">About DomoDucks</h3>
@@ -142,8 +140,7 @@
             <ul id="sales-list" class="sales-list" tabindex="0" aria-label="Recent DomoDucks and Serial Edition sales"></ul>
           </div>
         </section>
-      </section>
-      <aside id="details-panel" class="details-panel" aria-label="Inscription details"><div class="details-empty"><h2>Inscription details</h2><p>Select a node to see its details and children.</p></div></aside>
+      </div>
     </div>
   </main>
   <dialog class="left-drawer projects-dialog" id="projects-dialog" aria-labelledby="projects-title" closedby="any">
@@ -227,7 +224,7 @@
             <div><dt>Published supply</dt><dd>256 million</dd></div>
           </dl>
         </div>
-        <p>The GitBook introduces QUAQ as the DomoDucks community’s meme token, drawing a parallel to HONK in the Goosinals community. It describes the token as speculative and provides branding files and exchange references. My collection displays the balance for the public address on Bitcoin.</p>
+        <p>The GitBook introduces QUAQ as the DomoDucks community’s meme token, drawing a parallel to HONK in the Goosinals community. It describes the token as speculative and provides branding files and exchange references. Collection displays the balance for the public address on Bitcoin.</p>
       </section>
 
       <section class="project-topic project-resources" aria-labelledby="project-links-title">
@@ -303,7 +300,7 @@
   </dialog>
   <dialog class="left-drawer" id="wallet-dialog" aria-labelledby="wallet-title" closedby="any">
     <div class="wallet-heading">
-      <h2 id="wallet-title">My collection</h2>
+      <h2 id="wallet-title">Collection</h2>
       <form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form>
     </div>
     <form class="wallet-lookup" id="wallet-lookup" aria-describedby="wallet-lookup-note">
@@ -316,14 +313,13 @@
     </form>
     <div class="wallet-account" id="wallet-account" hidden>
       <div class="wallet-account-info">
-        <span id="wallet-network">UniSat address</span>
+        <span id="wallet-network">Public lookup · Bitcoin and Fractal</span>
         <code id="wallet-address"></code>
         <p id="wallet-balance-status" role="status"></p>
       </div>
       <div class="wallet-actions">
         <button class="secondary" id="wallet-refresh" type="button">Refresh</button>
-        <button class="secondary" id="wallet-disconnect" type="button">Disconnect</button>
-        <button class="secondary" id="wallet-clear-lookup" type="button" hidden>Clear lookup</button>
+        <button class="secondary" id="wallet-clear-lookup" type="button">Clear lookup</button>
       </div>
     </div>
     <div class="wallet-tabs" id="wallet-tabs" role="tablist" aria-label="Collections">
@@ -347,11 +343,7 @@
           </div>
           <input id="wallet-search" type="search" aria-label="Search inscriptions" placeholder="Search name or inscription #">
         </div>
-        <p class="wallet-status" id="wallet-status" role="status">Connect UniSat to see your holdings.</p>
-        <div class="wallet-actions">
-          <a class="secondary" id="wallet-install" href="https://unisat.io/download" target="_blank" rel="noopener noreferrer" hidden>Get UniSat</a>
-          <button class="primary" id="wallet-connect" type="button">Connect UniSat</button>
-        </div>
+        <p class="wallet-status" id="wallet-status" role="status">Enter a public wallet address to view holdings.</p>
         <ul class="wallet-grid" id="wallet-grid" aria-label="Owned inscriptions"></ul>
         <nav class="pagination wallet-pagination" id="wallet-pagination" aria-label="Collection pages" hidden>
           <button type="button" id="wallet-prev">Previous</button>
