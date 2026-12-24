@@ -4,6 +4,10 @@
   const tabs = Array.from(byId('tabs').querySelectorAll('[role="tab"]'));
   const walletPattern = /^(?:bc1[0-9a-z]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/;
   const quaqEndpoint = 'https://open-api.unisat.io/v1/indexer/brc20/quaq/holders?start=0&limit=25';
+  const quaqCustody = [
+    { address: '6a09425243323050524f47', balanceKey: 'programBalance', label: 'BRC2.0 deposits', color: '#a18cab' },
+    { address: 'bc1ps0qa22q30rrp4584gz4teqkchn76wakzaq6mlhsv6sg36e0fl83sss2vxa', balanceKey: 'bridgeBalance', label: 'Fractal Bridge (~20k holders)', color: '#798db5' }
+  ];
   const quaqSupply = Number(document.getElementById('quaq-supply').dataset.supply);
   const sliceColors = ['#ff9b72', '#84b8f5', '#6fcea9', '#e6bf69', '#be9aeb', '#f08cab', '#5ec9d1', '#b4cb79'];
   const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 2 });
@@ -35,6 +39,16 @@
     return button;
   }
 
+  function rankQuaq(data, records) {
+    const excludedAddresses = new Set(quaqCustody.map(entry => entry.address));
+    const custodyBalances = Object.fromEntries(quaqCustody.map(({ address, balanceKey }) => [
+      balanceKey, records.find(row => row.address === address)?.amount ?? data[balanceKey]
+    ]));
+    const rows = records.filter(row => walletPattern.test(row.address) && !excludedAddresses.has(row.address))
+      .slice(0, 20);
+    return { ...data, ...custodyBalances, rows };
+  }
+
   function renderDistribution(data, isToken) {
     const distribution = byId('distribution');
     distribution.hidden = true;
@@ -48,14 +62,14 @@
       color: sliceColors[index]
     }));
     const topAmount = leaders.reduce((total, entry) => total + entry.amount, 0);
-    const unranked = Number((isToken ? data.programBalance : data.unassigned) || 0);
-    const remainder = supply - topAmount - unranked;
+    const excluded = isToken
+      ? quaqCustody.map(({ balanceKey, label, color }) => ({ label, color, amount: Number(data[balanceKey] || 0) }))
+      : [{ label: 'No holder address', color: '#a18cab', amount: Number(data.unassigned || 0) }];
+    const excludedAmount = excluded.reduce((total, entry) => total + entry.amount, 0);
+    const remainder = supply - topAmount - excludedAmount;
     if (!Number.isFinite(remainder) || supply <= 0 || remainder < -0.000001) return;
 
-    const slices = [...leaders];
-    if (unranked > 0) {
-      slices.push({ label: isToken ? 'BRC2.0 deposits' : 'No holder address', color: '#a18cab', amount: unranked });
-    }
+    const slices = [...leaders, ...excluded.filter(entry => entry.amount > 0)];
     if (remainder > 0) {
       slices.push({ label: isToken ? 'Other supply' : 'Other holders', color: '#535d6e', amount: remainder });
     }
@@ -108,7 +122,11 @@
       data.height ? `Bitcoin block ${integer.format(data.height)}` : '',
       isToken ? '' : `${integer.format(data.holders)} holder addresses`
     ];
-    if (data.programBalance) metadata.push(`${balance.format(data.programBalance)} QUAQ in BRC2.0 deposits excluded`);
+    if (isToken) {
+      for (const { balanceKey, label } of quaqCustody) {
+        if (data[balanceKey]) metadata.push(`${balance.format(data[balanceKey])} QUAQ in ${label} excluded from rankings`);
+      }
+    }
     if (data.indexedItems) metadata.push(`${integer.format(data.indexedItems)} inscriptions checked`);
     if (data.unassigned) metadata.push(`${integer.format(data.unassigned)} without a holder address`);
     byId('status').textContent = metadata.filter(Boolean).join(' · ');
@@ -140,7 +158,10 @@
         if (!response.ok) throw new Error('Snapshot unavailable');
         return response.json();
       })
-      .then(data => { snapshot = data; })
+      .then(data => {
+        if (data.quaq?.rows) data.quaq = rankQuaq(data.quaq, data.quaq.rows);
+        snapshot = data;
+      })
       .catch(() => { snapshot = {}; })
       .finally(render);
   }
@@ -157,11 +178,11 @@
         if (result.code !== 0 || !Array.isArray(data?.detail)
           || !Number.isSafeInteger(data.height) || !Number.isSafeInteger(data.total)) return;
         const records = data.detail.map(({ address, overallBalance }) => ({ address, amount: overallBalance }));
-        const rows = records.filter(row => walletPattern.test(row.address)).slice(0, 20);
-        const programBalance = records.find(row => row.address === '6a09425243323050524f47')?.amount;
-        if (rows.length !== 20 || new Set(rows.map(row => row.address)).size !== 20
-          || rows.some(row => !/^\d+(\.\d+)?$/.test(row.amount))) return;
-        live = { rows, programBalance, height: data.height, asOf: new Date().toISOString() };
+        const ranked = rankQuaq({ height: data.height, asOf: new Date().toISOString() }, records);
+        if (ranked.rows.length !== 20 || new Set(ranked.rows.map(row => row.address)).size !== 20
+          || [...ranked.rows.map(row => row.amount), ...quaqCustody.map(entry => ranked[entry.balanceKey] ?? '0')]
+            .some(amount => !/^\d+(\.\d+)?$/.test(amount))) return;
+        live = ranked;
       })
       .catch(() => {})
       .finally(() => { quaqRequest = null; render(); });

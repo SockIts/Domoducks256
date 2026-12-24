@@ -14,13 +14,15 @@
     img-src 'self' data: blob: https://cdn.bisdex.io https://renders.satflow.com https://placehold.co https://ordinals.com https://fractal-static.unisat.io https://fractal.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
     media-src 'self' data: blob: https://testnet.acme.pics https://arweave.net;
     frame-src 'self' https://ordinals.com https://fractal-static.unisat.io https://fractal.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
-    connect-src 'self' https://api.bisdex.io wss://memflow.satflow.com https://ord.net https://ordinals.com https://open-api-fractal.unisat.io https://open-api.unisat.io https://fractal-static.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
+    connect-src 'self' https://api.bisdex.io wss://memflow.satflow.com wss://backend.satflow.com https://ord.net https://ordinals.com https://open-api-fractal.unisat.io https://open-api.unisat.io https://fractal-static.unisat.io https://ordinals.fractalbitcoin.io https://testnet.acme.pics https://arweave.net;
   ">
   <title>Domoducks Family Tree</title>
   <link rel="stylesheet" href="domoducks-responsive.css">
   <script src="quaq-market.js?v=clean-header" defer></script>
   <script src="satflow-sales.js" defer></script>
-  <script src="holder-rankings.js" defer></script>
+  <script src="holder-rankings.js?v=bridge" defer></script>
+  <link rel="stylesheet" href="market-drawer.css?v=trait-floor">
+  <script src="market-drawer.js?v=artwork-framing" defer></script>
   <script src="collection-addresses.js" defer></script>
   <script src="project-guide.js" defer></script>
 </head>
@@ -71,6 +73,7 @@
         </dl>
         <div class="wallet-toolbar">
           <button class="secondary" id="projects-trigger" type="button" aria-haspopup="dialog" aria-controls="projects-dialog">Domoduck Projects</button>
+          <button class="secondary" id="market-trigger" type="button" aria-haspopup="dialog" aria-controls="market-dialog">Market</button>
           <button class="secondary" id="holder-trigger" type="button" aria-haspopup="dialog" aria-controls="holder-dialog">Ranking</button>
           <button class="secondary" id="wallet-collection" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">Collection</button>
           <button class="primary" id="wallet-lookup-trigger" type="button" aria-haspopup="dialog" aria-controls="wallet-dialog">Wallet lookup</button>
@@ -268,6 +271,39 @@
       </section>
     </div>
   </dialog>
+  <dialog class="left-drawer market-dialog" id="market-dialog" aria-labelledby="market-title" closedby="any">
+    <div class="wallet-heading">
+      <h2 id="market-title">Market</h2>
+      <form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="wallet-tabs market-tabs" role="tablist" aria-label="Market collections">
+      <button type="button" id="market-tab-domoducks" role="tab" aria-selected="true" aria-controls="market-panel" data-market="domoducks">DomoDucks</button>
+      <button type="button" id="market-tab-serial" role="tab" aria-selected="false" aria-controls="market-panel" data-market="domoducks-serial-edition" tabindex="-1">Serial Ducks</button>
+      <button type="button" id="market-tab-indelibly" role="tab" aria-selected="false" aria-controls="market-panel" data-market="domoducks-indelibly" tabindex="-1">Indelibly</button>
+    </div>
+    <section id="market-panel" role="tabpanel" aria-labelledby="market-tab-domoducks" tabindex="0">
+      <div class="market-toolbar">
+        <div class="wallet-filters" role="group" aria-label="Market view">
+          <button class="secondary" type="button" data-market-view="items" aria-pressed="true">Items</button>
+          <button class="secondary" type="button" data-market-view="activity" aria-pressed="false">Activity</button>
+        </div>
+        <a id="market-source" href="https://www.satflow.com/ordinals/domoducks" target="_blank" rel="noopener noreferrer">Open Satflow</a>
+      </div>
+      <div class="market-content">
+        <details class="market-traits wallet-traits" id="market-traits" open hidden>
+          <summary>Trait filters <span id="market-trait-count"></span></summary>
+          <p class="market-floor-description" id="market-floor-description">Lowest individual listing by trait</p>
+          <div id="market-trait-groups" aria-describedby="market-floor-description"></div>
+          <button id="market-clear-traits" class="secondary" type="button" hidden>Clear filters</button>
+        </details>
+        <div class="market-results">
+          <p id="market-status" class="market-status" role="status"></p>
+          <ul id="market-entries" class="market-grid" aria-label="Market items"></ul>
+          <button id="market-more" class="secondary market-more" type="button" hidden>Show more</button>
+        </div>
+      </div>
+    </section>
+  </dialog>
   <dialog class="left-drawer holder-dialog" id="holder-dialog" aria-labelledby="holder-title" closedby="any">
     <div class="holder-heading">
       <h2 id="holder-title">Top 20 holders</h2>
@@ -357,7 +393,7 @@
   <div id="acme-modal" class="acme-modal"><div class="acme-modal-inner" id="acme-modal-inner"></div></div>
 <script src="relationships.js"></script>
 <script src="glitch-artwork.js"></script>
-<script src="collection-metadata.js"></script>
+<script src="collection-metadata.js?v=market"></script>
 <script src="lineage-graph.js"></script>
   <script src="inscription-details.js"></script>
 </body>

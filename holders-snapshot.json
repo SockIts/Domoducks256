@@ -1,13 +1,10 @@
 {
   "quaq": {
-    "asOf": "2026-12-23T02:49:35+00:00",
-    "height": 981263,
+    "asOf": "2026-12-24T03:23:06+00:00",
+    "height": 981383,
     "programBalance": "78798070.392215839993156635",
+    "bridgeBalance": "88741957.754216381250541913",
     "rows": [
-      {
-        "address": "bc1ps0qa22q30rrp4584gz4teqkchn76wakzaq6mlhsv6sg36e0fl83sss2vxa",
-        "amount": "88741957.754216381250541913"
-      },
       {
         "address": "bc1pmfsgh9l5w2zy7k2g5x32qfxlxvadd3l8fej9ta9we6584t7yh72s8krcl6",
         "amount": "5500000"
@@ -83,6 +80,10 @@
       {
         "address": "bc1prhu5nzj5xx7s4kd283a0g6va5g8d6tzn26g8jwny9le46g29n8hsdj6acr",
         "amount": "1069453.044744279880566015"
+      },
+      {
+        "address": "bc1pn7l03er8epwuljm2xjshke4exxgrcl6kcezuaq6pz2u3qhvut6esqcusvm",
+        "amount": "1065000.0037"
       }
     ]
   },
